@@ -1,0 +1,3 @@
+[build]
+  command = "node refresh-games.mjs"
+  publish = "."
