@@ -170,7 +170,7 @@ footer .legal nav{padding:0;font-weight:500;gap:8px 18px}
 </style>
 <footer>
   <div class="wrap top">
-    <div><a class="logo" href="#/"><img src="logo.svg" alt="" width="36" height="36"><span class="wm">Arcade<b>Vault</b></span></a><p>Free browser games, no downloads. Games are made by their developers and provided through GameMonetize. Game names and art belong to their owners.</p></div>
+    <div><a class="logo" href="#/"><img src="logo.svg" alt="" width="36" height="36"><span class="wm">Arcade<b>Vault</b></span></a><p>Free browser games, no downloads. Games are made by their developers and provided through GameMonetize and Playgama. Game names and art belong to their owners.</p></div>
     <nav aria-label="Site"><a href="#/">Home</a><a href="#/favorites">Favorites</a><a href="#/about">About</a></nav>
   </div>
   <div class="wrap legal"><span>&copy; <span id="yr2"></span> ArcadeVault</span><nav aria-label="Legal"><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/about">Contact</a><button type="button" id="ckopen">Cookie settings</button></nav></div>
@@ -192,7 +192,7 @@ footer .legal button{background:none;border:0;padding:0;color:inherit;font:inher
 footer .legal button:hover{color:var(--ink)}
 </style>
 <div class="ck" id="ck" role="region" aria-label="Cookie choices" hidden>
-  <p>Games on ArcadeVault come from GameMonetize and can show ads that use cookies. Allow personalized ads, or keep only what's needed to play. <a href="#/privacy">Privacy</a></p>
+  <p>Games on ArcadeVault come from GameMonetize and Playgama and can show ads that use cookies. Allow personalized ads, or keep only what's needed to play. <a href="#/privacy">Privacy</a></p>
   <div><button type="button" id="ckno">Only necessary</button><button type="button" class="yes" id="ckyes">Accept all</button></div>
 </div>
 <style>
@@ -282,7 +282,7 @@ function game(slug){
   const more=GAMES.filter(x=>x.category===g.category&&x!==g).concat(GAMES.filter(x=>x.category!==g.category)).slice(0,8);
   const fav=favs.includes(slug);
   $("#app").innerHTML=`<div class="player" id="pl"><div>
-    <div class="frame" id="fr"><div class="start" style="${bg(g)}"><div class="c"><h2>${esc(g.title)}</h2><button class="cta" id="go">&#9654; Play</button>${g.heavy?`<p class="adnote">Big game: it can take up to 30 seconds to load.</p>`:""}${window.AV_CONSENT==="necessary"?`<p class="adnote">This game is run by GameMonetize and may still show ads with their own cookies. <a href="#/privacy">Learn more</a></p>`:""}</div></div></div>
+    <div class="frame" id="fr"><div class="start" style="${bg(g)}"><div class="c"><h2>${esc(g.title)}</h2><button class="cta" id="go">&#9654; Play</button>${g.heavy?`<p class="adnote">Big game: it can take up to 30 seconds to load.</p>`:""}${window.AV_CONSENT==="necessary"?`<p class="adnote">This game is run by ${g.src==="pg"?"Playgama":"GameMonetize"} and may still show ads with their own cookies. <a href="#/privacy">Learn more</a></p>`:""}</div></div></div>
     <div class="tools"><button class="tb${fav?" on":""}" id="fav"><span class="heart">&#9829;</span> ${fav?"Saved":"Favorite"}</button><button class="tb" id="th">&#9645; Theater</button><button class="tb" id="fs">&#10530; Full screen</button><button class="tb send" id="sh">&#10150; Send to a friend</button></div>
     <div class="info"><h1>${esc(g.title)}</h1><span class="c" style="color:${col(g.category)[0]}">${pi(g.category)}${esc(g.category)}</span><p>${esc(g.description||`Play ${g.title} free online, right in your browser on computer or phone. No download or sign-up.`)}</p>${g.instructions?`<p><b>Controls:</b> ${esc(g.instructions)}</p>`:""}</div>
     </div><aside class="side"><h3>Play next</h3><div class="grid">${more.map(card).join("")}</div><div class="ad" style="min-height:250px">AD</div></aside></div>`;
@@ -315,11 +315,11 @@ function route(){
   if(h==="/about")return info("About",`<p>ArcadeVault is a free collection of browser games. Every game runs instantly, with no downloads or accounts.</p><h2>Contact</h2><p>Questions, a game that won't load, or a rights request about a game: email <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>`);
   if(h==="/privacy")return info("Privacy",`<p>Last updated December 2026.</p>
 <h2>What we keep</h2><p>ArcadeVault has no accounts and no sign-up. Your favorites, recently played games and the birth year answer (stored only as "under 13" or not) are saved in your own browser's storage. They never leave your device unless you copy a save code yourself. Clearing your browser data deletes them.</p>
-<h2>Third parties</h2><p>Games are loaded from GameMonetize and run in a frame from their servers. GameMonetize and its ad partners may show ads in games and may use cookies or similar tools to do so. Fonts are loaded from Google Fonts, which receives your IP address. Their own privacy policies apply to what they collect.</p>
+<h2>Third parties</h2><p>Games are loaded from GameMonetize and Playgama and run in a frame from their servers. GameMonetize, Playgama and their ad partners may show ads in games and may use cookies or similar tools to do so. Fonts are loaded from Google Fonts, which receives your IP address. Their own privacy policies apply to what they collect.</p>
 <h2>Children</h2><p>We don't knowingly collect personal information from anyone. Visitors who say they are under 13 are marked for non-personalized ads only.</p>
-<h2>Your choices</h2><p>Visitors in Europe and the UK are asked whether to allow personalized ads, and anyone can change that answer with Cookie settings at the bottom of every page. Games are run by GameMonetize inside their own frame, so they may still show ads that use their cookies; their privacy policy covers those. You can also block or delete cookies in your browser settings. To ask a question about your data, email <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>`);
+<h2>Your choices</h2><p>Visitors in Europe and the UK are asked whether to allow personalized ads, and anyone can change that answer with Cookie settings at the bottom of every page. Games are run by GameMonetize or Playgama inside their own frame, so they may still show ads that use their cookies; their privacy policy covers those. You can also block or delete cookies in your browser settings. To ask a question about your data, email <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>`);
   if(h==="/terms")return info("Terms",`<p>Last updated December 2026.</p>
-<p>ArcadeVault is free to use. Games are made by third-party developers and provided through GameMonetize; their names and art belong to their owners, and we don't guarantee any game will work or stay available.</p>
+<p>ArcadeVault is free to use. Games are made by third-party developers and provided through GameMonetize and Playgama; their names and art belong to their owners, and we don't guarantee any game will work or stay available.</p>
 <p>Don't try to break, overload or scrape the site. The site is provided as is, without warranties, and we aren't liable for losses from using it.</p>
 <h2>Rights requests</h2><p>If you own a game or content on this site and want it removed, email <a href="mailto:${CONTACT}">${CONTACT}</a> with the game's link and we will take it down.</p>`);
   home();
@@ -351,7 +351,7 @@ document.getElementById("yr2").textContent=new Date().getFullYear();
 /* pinned games show first in their category rows; everything else keeps the feed's most-played order */
 const PIN=["baldi-s-basics-v1-4-3","minicraft-imposter-war","minecraft-remake","temple-run-2","elastic-man","gta-new-york","gta-crime-simulator","crazy-gta-mercenary-driver","gta-v-stunt-sky-driver-2","temple-run-2-jungle-fall"];
 let POP=[];
-fetch("games.json").then(r=>r.json()).then(d=>{POP=d;const pr=g=>{const i=PIN.indexOf(g.slug);return i<0?1e6:i};GAMES=d.map((g,i)=>[g,i]).sort((a,b)=>pr(a[0])-pr(b[0])||a[1]-b[1]).map(x=>x[0]);const have=new Set(d.map(g=>g.category));CATS=["All",...ORDER.filter(c=>have.has(c)),...[...have].filter(c=>!ORDER.includes(c)).sort()];route()}).catch(()=>{$("#app").innerHTML='<p class="empty">Games failed to load. Refresh the page.</p>'});
+Promise.all([fetch("games.json").then(r=>r.json()),fetch("playgama-games.json").then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([a,b])=>{const d=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])d.push(a[i]);if(b[i])d.push(b[i])}POP=d;const pr=g=>{const i=PIN.indexOf(g.slug);return i<0?1e6:i};GAMES=d.map((g,i)=>[g,i]).sort((a,b)=>pr(a[0])-pr(b[0])||a[1]-b[1]).map(x=>x[0]);const have=new Set(d.map(g=>g.category));CATS=["All",...ORDER.filter(c=>have.has(c)),...[...have].filter(c=>!ORDER.includes(c)).sort()];route()}).catch(()=>{$("#app").innerHTML='<p class="empty">Games failed to load. Refresh the page.</p>'});
 }
 </script>
 </body>
