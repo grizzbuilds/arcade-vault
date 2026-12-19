@@ -10,11 +10,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#09090d;--p1:#13131b;--p2:#1c1c28;--line:#272736;--ink:#f4f4f8;--mut:#9898b0;--lime:#c6ff00;--pink:#ff2e88;--r:14px;--disp:"Bungee",Impact,system-ui,sans-serif}
+:root{--bg:#09090d;--p1:#13131b;--p2:#1c1c28;--line:#272736;--ink:#f4f4f8;--mut:#9898b0;--lime:#c6ff00;--lime-d:#7fa300;--pink:#ff2e88;--r:14px;--disp:"Bungee",Impact,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 .wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+.pi{width:15px;height:15px;flex:none;shape-rendering:crispEdges;fill:currentColor}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -24,86 +26,105 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 header{position:sticky;top:0;z-index:30;background:rgba(9,9,13,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:18px;height:72px}
 .logo{font:400 1.55rem/1 var(--disp);letter-spacing:.01em;display:flex;align-items:center;gap:12px;white-space:nowrap}
-.logo b{font-weight:400;color:var(--lime)}
+.logo .wm{text-shadow:2px 2px 0 #2c2c3e}
+.logo b{font-weight:400;margin-left:.32em;color:var(--lime);text-shadow:2px 2px 0 var(--pink),3px 3px 0 #5c0f33}
 .logo img{width:48px;height:48px;transition:transform .4s}
 .logo:hover img{transform:rotate(-20deg)}
+.logo:active img{transform:rotate(-40deg) scale(.95)}
 .search{flex:1;max-width:520px;margin-left:auto;position:relative}
 .search input{width:100%;height:44px;padding:0 18px 0 44px;border-radius:12px;border:1px solid var(--line);background:var(--p1);color:var(--ink);font:16px Inter,sans-serif}
 .search input:focus{outline:2px solid var(--lime);border-color:transparent}
 .search svg{position:absolute;left:14px;top:12px;width:20px;height:20px;opacity:.6}
 .hbtn{height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--p1);font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .hbtn:hover{border-color:var(--pink)}
-.hbtn .n{background:var(--pink);color:#fff;border-radius:99px;font-size:.75rem;padding:1px 7px}
+.heart{color:#ff3b4e}
+.tb .heart{color:#ff3b4e}
+.hbtn .n{background:#2c2c3e;color:var(--ink);border-radius:99px;font-size:.75rem;padding:1px 7px}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
+.catbar{position:relative}
+.cats{scroll-behavior:smooth}
+.ca{position:absolute;top:10px;z-index:2;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--p2);color:var(--ink);font:700 1.5rem/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.ca[hidden]{display:none}
+.ca:hover{border-color:var(--lime);color:var(--lime)}
+.ca.l{left:20px;box-shadow:16px 0 16px 4px var(--bg)}
+.ca.r{right:20px;box-shadow:-16px 0 16px 4px var(--bg)}
+@media (hover:none){.ca{display:none!important}}
 .cat{flex:none;height:38px;padding:0 16px;border-radius:10px;background:var(--p1);border:1px solid var(--line);color:var(--mut);font-weight:700;font-size:.9rem;cursor:pointer;display:flex;align-items:center;gap:7px}
 .cat:hover{color:var(--ink);border-color:#3a3a52}
-.cat.on{background:var(--lime);border-color:var(--lime);color:#111}
+.cat.on{background:#1d2606;border-color:var(--lime);color:var(--lime)}
+.cat .em{font-size:1.05rem;line-height:1}
 @media (max-width:640px){.logo{font-size:1.1rem;gap:8px}.logo img{width:38px;height:38px}.hbtn .t{display:none}.bar{gap:10px}}
 </style>
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#/"><img src="logo.svg" alt="" width="48" height="48">Arcade<b>Vault</b></a>
+    <a class="logo" href="#/"><img src="logo.svg" alt="" width="48" height="48"><span class="wm">Arcade<b>Vault</b></span></a>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search games" aria-label="Search games" autocomplete="off"></label>
-    <a class="hbtn" href="#/favorites" aria-label="Favorites">&#9829;<span class="t">Favorites</span><span class="n" id="favn">0</span></a>
+    <a class="hbtn" href="#/favorites" aria-label="Favorites"><span class="heart" aria-hidden="true">&#9829;</span><span class="t">Favorites</span><span class="n" id="favn">0</span></a>
   </div>
-  <nav class="wrap cats" id="cats" aria-label="Categories"></nav>
+  <div class="wrap catbar"><button type="button" class="ca l" id="cal" aria-label="Scroll genres left" hidden>&#8249;</button><nav class="cats" id="cats" aria-label="Categories"></nav><button type="button" class="ca r" id="car" aria-label="Scroll genres right" hidden>&#8250;</button></div>
 </header>
 
 <style>
 main{padding-bottom:40px}
-.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:20px}
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;margin-top:22px}
 .feat{position:relative;border-radius:20px;overflow:hidden;min-height:400px;display:flex;align-items:flex-end;background:linear-gradient(135deg,#3a1030,#14141f 60%,#1f2b00) center/cover}
 .feat::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,9,13,.92) 0%,rgba(9,9,13,.55) 45%,rgba(9,9,13,0) 75%),linear-gradient(0deg,rgba(9,9,13,.8),transparent 50%)}
 .feat .in{position:relative;padding:34px;max-width:560px}
-.kick{display:inline-flex;align-items:center;gap:6px;background:var(--pink);color:#fff;font:400 .78rem var(--disp);padding:5px 10px;border-radius:7px;transform:rotate(-2deg)}
-.feat h1{font:400 clamp(2rem,4.4vw,3.4rem)/1.02 var(--disp);margin:14px 0 10px;text-shadow:3px 3px 0 #000}
+.kick{display:inline-flex;align-items:center;gap:6px;background:rgba(255,46,136,.16);border:1px solid rgba(255,46,136,.5);color:#ff8cbd;font:400 .78rem var(--disp);padding:5px 10px;border-radius:7px}
+.feat h1{font:400 clamp(2rem,4.4vw,3.4rem)/1.02 var(--disp);margin:14px 0 10px;text-shadow:0 2px 0 rgba(0,0,0,.6)}
 .feat p{color:#d6d6e4;margin:0 0 22px;max-width:44ch}
-.cta{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 28px;border-radius:14px;background:var(--lime);color:#111;font:400 1.05rem var(--disp);border:0;cursor:pointer;box-shadow:0 5px 0 #6f8f00;transition:transform .1s}
-.cta:hover{transform:translateY(-2px)}.cta:active{transform:translateY(3px);box-shadow:0 2px 0 #6f8f00}
-.stack{display:grid;grid-template-rows:repeat(3,1fr);gap:16px}
+.cta{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 28px;border-radius:14px;background:var(--lime);color:#111;font:400 1.05rem var(--disp);border:0;cursor:pointer;box-shadow:0 5px 0 var(--lime-d);transition:transform .1s,box-shadow .1s}
+.cta:hover{transform:translateY(-2px)}.cta:active{transform:translateY(3px);box-shadow:0 2px 0 var(--lime-d)}
+.stack{display:grid;grid-template-rows:repeat(3,1fr);gap:14px}
 .mini{position:relative;border-radius:16px;overflow:hidden;background:var(--p2) center/cover;display:flex;align-items:flex-end;min-height:120px}
 .mini::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,9,13,.9),transparent 70%)}
 .mini span{position:relative;padding:12px 14px;font-weight:800}
 .mini i{position:absolute;top:10px;right:10px;font:400 .7rem var(--disp);font-style:normal;background:rgba(0,0,0,.65);padding:3px 8px;border-radius:6px;color:var(--lime)}
-.mini:hover,.feat:hover{outline:3px solid var(--lime);outline-offset:-3px}
+.mini:hover,.feat:hover{outline:2px solid var(--lime);outline-offset:-2px}
 @media (max-width:860px){.hero{grid-template-columns:1fr}.stack{grid-template-columns:repeat(3,1fr);grid-template-rows:none}.feat{min-height:340px}.feat .in{padding:22px}}
 @media (max-width:520px){.stack{grid-template-columns:1fr 1fr}.stack .mini:last-child{display:none}}
 </style>
 
 <style>
-.row{margin-top:34px}
-.rh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.row{margin-top:44px}
+@media (max-width:640px){.row{margin-top:34px}}
+.rh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .rh h2{font:400 1.25rem var(--disp);margin:0;display:flex;align-items:center;gap:10px}
-.rh h2 .dot{width:10px;height:10px;border-radius:3px;background:var(--pink);transform:rotate(45deg)}
+.rh h2 .pi{width:18px;height:18px;color:var(--c,var(--lime))}
 .rh a{color:var(--mut);font-weight:700;font-size:.9rem}
 .rh a:hover{color:var(--lime)}
-.lane{display:grid;grid-auto-flow:column;grid-auto-columns:max(200px,calc((100% - 70px)/6));gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.lane{display:grid;grid-auto-flow:column;grid-auto-columns:max(200px,calc((100% - 70px)/6));gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:#2c2c3e transparent}
+.lane::-webkit-scrollbar{height:6px}.lane::-webkit-scrollbar-thumb{background:#2c2c3e;border-radius:3px}
 .lane>*{scroll-snap-align:start}
 @media (max-width:640px){.lane{grid-auto-columns:42%}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
 @media (max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
-.card{display:block;border-radius:var(--r);background:var(--p1);border:1px solid var(--line);overflow:hidden;transition:transform .15s,border-color .15s}
-.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--lime);outline:none}
+.card{display:block;border-radius:var(--r);background:var(--p1);border:1px solid var(--line);overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.04) inset;transition:transform .15s,border-color .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--lime);outline:none;box-shadow:0 10px 24px -12px rgba(198,255,0,.35)}
 .th{position:relative;aspect-ratio:4/3;background:var(--p2);overflow:hidden}
 .th img{width:100%;height:100%;object-fit:cover;display:block;color:transparent;transition:transform .3s}
 .card:hover .th img{transform:scale(1.07)}
 .th .fb{position:absolute;inset:0;display:none;place-items:center;padding:10px;text-align:center;font:400 1rem/1.15 var(--disp)}
 .noimg .fb{display:grid}
-.badge{position:absolute;top:8px;left:8px;font:400 .66rem var(--disp);padding:3px 7px;border-radius:6px;background:var(--lime);color:#111}
+.badge{position:absolute;top:8px;left:8px;font:400 .66rem var(--disp);padding:3px 7px;border-radius:6px;background:rgba(9,9,13,.82);color:var(--lime)}
 .badge.hot{background:var(--pink);color:#fff}
 .meta{padding:9px 12px 11px}
 .meta b{display:block;font-weight:800;font-size:.93rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta small{color:var(--mut);font-size:.78rem}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.tile{height:84px;border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;font:400 1rem var(--disp);border:0;cursor:pointer;text-align:left;transition:transform .12s}
-.tile:hover{transform:translateY(-3px) rotate(-1deg)}
-.tile small{font:700 .78rem Inter,sans-serif;opacity:.8}
+.meta small{color:var(--mut);font-size:.78rem;display:flex;align-items:center;gap:5px}
+.meta small .pi{width:11px;height:11px;color:var(--c)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.tile{position:relative;height:88px;border-radius:14px;padding:14px;display:grid;grid-template-columns:1fr auto;align-content:space-between;font:400 1rem var(--disp);border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,var(--p1)),var(--p1) 70%);color:var(--ink);cursor:pointer;text-align:left;overflow:hidden;transition:transform .12s,border-color .12s}
+.tile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--c)}
+.tile:hover{transform:translateY(-3px);border-color:var(--c)}
+.tile .pi{width:26px;height:26px;color:var(--c);grid-row:1/3;grid-column:2;align-self:center}
+.tile small{font:600 .78rem Inter,sans-serif;color:var(--mut)}
 .empty{color:var(--mut);padding:50px 0;text-align:center}
 .pagehead{margin:26px 0 16px}
 .pagehead h1{font:400 clamp(1.6rem,3.4vw,2.4rem)/1.05 var(--disp);margin:0 0 6px}
 .pagehead p{color:var(--mut);margin:0}
-.ad{display:grid;place-items:center;margin:30px 0 0;min-height:100px;border:1px dashed var(--line);border-radius:var(--r);color:#4a4a62;font-size:.75rem;font-weight:700;letter-spacing:.08em}
+.ad{display:none}
+body.ads .ad{display:grid;place-items:center;margin:30px 0 0;min-height:100px;border:1px dashed var(--line);border-radius:var(--r);color:#4a4a62;font-size:.75rem;font-weight:700;letter-spacing:.08em}
 </style>
 
 <style>
@@ -114,15 +135,20 @@ main{padding-bottom:40px}
 .start{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#3a1030,#14141f 60%,#1f2b00) center/cover}
 .start::before{content:"";position:absolute;inset:0;background:rgba(9,9,13,.6);backdrop-filter:blur(6px)}
 .start .c{position:relative;text-align:center;padding:0 16px}
-.start h2{font:400 clamp(1.4rem,3vw,2.2rem) var(--disp);margin:0 0 18px;text-shadow:3px 3px 0 #000}
+.start h2{font:400 clamp(1.4rem,3vw,2.2rem) var(--disp);margin:0 0 18px;text-shadow:0 2px 0 rgba(0,0,0,.6)}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
 .tb{height:44px;padding:0 15px;border-radius:11px;background:var(--p1);border:1px solid var(--line);font-weight:700;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
 .tb:hover{border-color:var(--lime)}
-.tb.on{background:var(--pink);border-color:var(--pink);color:#fff}
+#shl{display:block;width:100%;max-width:520px;margin-top:10px;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--lime);background:var(--p2);color:var(--ink);font:inherit}
+.tb.send{background:var(--lime);border-color:var(--lime);color:#111}
+.tb.send:hover{filter:brightness(1.06);border-color:var(--lime)}
+.tb.on{background:#2a0c1a;border-color:var(--pink);color:#ff8cbd}
 .info{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:20px}
 .info h1{font:400 1.6rem var(--disp);margin:0 0 4px}
-.info .c{color:var(--lime);font-weight:700;font-size:.9rem}
-.info p{color:#cfcfdc;margin:10px 0 0}
+.info .c{color:var(--lime);font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;gap:6px}
+.info p{color:#cfcfdc;margin:10px 0 0;max-width:72ch}
+.info h2{font:400 1.05rem var(--disp);margin:22px 0 4px}
+.info a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
 .side h3{font:400 1rem var(--disp);margin:0 0 12px}
 .side .grid{grid-template-columns:1fr 1fr;gap:10px}
 .side .meta{padding:7px 9px}
@@ -132,20 +158,43 @@ main{padding-bottom:40px}
 <main class="wrap" id="app"></main>
 
 <style>
-footer{border-top:1px solid var(--line);margin-top:50px;color:var(--mut);font-size:.88rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between;padding-top:28px;padding-bottom:40px}
-footer nav{display:flex;flex-wrap:wrap;gap:18px}
-footer a:hover{color:var(--lime)}
-footer .logo{font-size:1.1rem;color:var(--ink)}
+footer{border-top:1px solid var(--line);margin-top:56px;background:#0c0c12;color:var(--mut);font-size:.9rem}
+footer .top{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:flex-start;padding-top:30px;padding-bottom:22px}
+footer .logo{font-size:1.15rem;color:var(--ink)}
 footer .logo img{width:36px;height:36px}
+footer p{margin:12px 0 0;max-width:52ch;line-height:1.6}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 22px;font-weight:600;padding-top:8px}
+footer a:hover{color:var(--ink)}
+footer .legal{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;padding-bottom:28px;font-size:.82rem;color:#6e6e86}
+footer .legal nav{padding:0;font-weight:500;gap:8px 18px}
 </style>
 <footer>
-  <div class="wrap">
-    <div><a class="logo" href="#/"><img src="logo.svg" alt="" width="36" height="36">Arcade<b>Vault</b></a><p style="margin:10px 0 0;max-width:46ch">Free browser games, no downloads. Games are provided by their developers through GameMonetize, and names and art belong to their owners.</p></div>
-    <nav><a href="#/">Home</a><a href="#/favorites">Favorites</a><a href="#/about">About</a><a href="#/privacy">Privacy</a></nav>
+  <div class="wrap top">
+    <div><a class="logo" href="#/"><img src="logo.svg" alt="" width="36" height="36"><span class="wm">Arcade<b>Vault</b></span></a><p>Free browser games, no downloads. Games are made by their developers and provided through GameMonetize. Game names and art belong to their owners.</p></div>
+    <nav aria-label="Site"><a href="#/">Home</a><a href="#/favorites">Favorites</a><a href="#/about">About</a></nav>
   </div>
+  <div class="wrap legal"><span>&copy; <span id="yr2"></span> ArcadeVault</span><nav aria-label="Legal"><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/about">Contact</a><button type="button" id="ckopen">Cookie settings</button></nav></div>
 </footer>
 
+<style>
+.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:40;max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 18px;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 18px 40px -16px rgba(0,0,0,.8)}
+.ck[hidden]{display:none}
+.ck p{flex:1 1 300px;margin:0;color:#cfcfdc;font-size:.9rem;line-height:1.5}
+.ck p a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+.ck div{display:flex;gap:10px;flex-wrap:wrap}
+.ck button{height:42px;padding:0 16px;border-radius:11px;font-weight:700;font-size:.9rem;cursor:pointer;border:1px solid var(--line);background:var(--p2)}
+.ck button:hover{border-color:var(--ink)}
+.ck .yes{background:var(--lime);border-color:var(--lime);color:#111}
+.ck .yes:hover{border-color:var(--lime);filter:brightness(1.05)}
+.adnote{position:relative;margin:14px 0 0;font-size:.82rem;color:#b8b8c8;max-width:40ch}
+.adnote a{color:var(--lime);text-decoration:underline}
+footer .legal button{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+footer .legal button:hover{color:var(--ink)}
+</style>
+<div class="ck" id="ck" role="region" aria-label="Cookie choices" hidden>
+  <p>Games on ArcadeVault come from GameMonetize and can show ads that use cookies. Allow personalized ads, or keep only what's needed to play. <a href="#/privacy">Privacy</a></p>
+  <div><button type="button" id="ckno">Only necessary</button><button type="button" class="yes" id="ckyes">Accept all</button></div>
+</div>
 <style>
 .gate{position:fixed;inset:0;z-index:50;background:rgba(5,5,8,.88);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
 .gate[hidden]{display:none}
@@ -169,10 +218,29 @@ footer .logo img{width:36px;height:36px}
 
 <script>
 {
-const ICON={All:"&#9733;",IO:"&#9673;",Action:"&#9876;",Racing:"&#127950;",Shooting:"&#127919;",Arcade:"&#128377;","3D":"&#9650;",Adventure:"&#9968;",Puzzle:"&#129513;",Hypercasual:"&#9889;"};
-const ORDER=["IO","Action","Racing","Shooting","Arcade","3D","Adventure","Puzzle","Hypercasual"];
+const EMO={All:"⭐",IO:"🌐",Action:"💥",Racing:"🏎️",Shooting:"🎯",Arcade:"🕹️",Puzzle:"🧩",Adventure:"🗺️",Multiplayer:"👥",Sports:"⚽",Fighting:"🥊","Dress Up":"👗",Clicker:"👆",Hypercasual:"⚡","3D":"🧊"};
+const CONTACT="hello@arcadevault.example"; /* TODO: replace with the real contact email before going live */
+const PX={All:["...#...","..###..","#######",".#####.","..###..",".##.##.","##...##"],
+IO:[".#####.","#.....#","#.#.#.#","#.....#","#.#.#.#","#.....#",".#####."],
+Action:["......#",".....##","....##.","#..##..",".###...","..#....","#.#...."],
+Racing:["#.#.#..","##.#.#.","#.#.#..","##.#.#.","#......","#......","#......"],
+Shooting:["...#...",".#####.",".#...#.","##.#.##",".#...#.",".#####.","...#..."],
+Arcade:["..###..","..###..","...#...","...#...",".#####.","#######","#######"],
+"3D":["...#...",".##.##.","#..#..#","#..#..#","#..#..#",".##.##.","...#..."],
+Adventure:["...#...","..###..","..#.#..",".#...#.",".#.#.#.","#.###.#","#######"],
+Puzzle:["##.....","##.....","##.##..","...##..","##.##.#","##...##","##.####"],
+Hypercasual:["....##.","...##..","..##...",".######","...##..","..##...",".##...."],
+Sports:[".#####.","#.#.#.#","##...##","#.#.#.#","##...##","#.#.#.#",".#####."],
+Fighting:[".###...","#####..","#####..","#####.#",".######","..####.","..###.."],
+Clicker:["#......","##.....","###....","####...","#####..","##.....","#.#...."],
+Multiplayer:[".#...#.","###.###",".#...#.",".......","##...##","###.###","###.###"],
+"Dress Up":["..#.#..",".##.##.","#.###.#","..###..",".#####.","#######","#######"],
+Star:["...#...","..###..","#######",".#####.","..###..",".##.##.","##...##"],
+Clock:[".#####.","#..#..#","#..#..#","#..###.","#.....#","#.....#",".#####."]};
+const pi=k=>{const m=PX[k]||PX.Arcade;let r="";m.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch==="#")r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}));return `<svg class="pi" viewBox="0 0 7 7" aria-hidden="true">${r}</svg>`};
+const ORDER=["IO","Action","Racing","Shooting","Arcade","Puzzle","Adventure","Multiplayer","Sports","Fighting","Dress Up","Clicker","Hypercasual","3D"];
 let CATS=[];
-const TILE={IO:["#ffffff","#111"],Action:["#ff2e88","#fff"],Racing:["#c6ff00","#111"],Shooting:["#ff5a36","#fff"],Arcade:["#7c4dff","#fff"],"3D":["#00d4ff","#111"],Adventure:["#ffb800","#111"],Puzzle:["#3ddc97","#111"],Hypercasual:["#f5f5f5","#111"]};
+const TILE={IO:["#36d6ff","#111"],Action:["#ff4d6d","#fff"],Racing:["#c6ff00","#111"],Shooting:["#ff7a2f","#fff"],Arcade:["#9b7bff","#fff"],Puzzle:["#2ee59d","#111"],Adventure:["#ffc83d","#111"],Multiplayer:["#4d7cff","#fff"],Sports:["#14b8a6","#111"],Fighting:["#e040fb","#fff"],"Dress Up":["#ffa8c5","#111"],Clicker:["#c8925a","#111"],Hypercasual:["#f1f1f1","#111"],"3D":["#94a3b8","#111"],Clock:["#8fd3ff","#111"],Star:["#ffa53d","#111"]};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let GAMES=[],q="",favs=store.get("av_favs",[]),recent=store.get("av_recent",[]);
 const $=s=>document.querySelector(s);
@@ -183,23 +251,23 @@ const bg=g=>`background-image:url('${esc(g.thumb)}'),linear-gradient(135deg,#3a1
 function card(g,i){
   const [c]=col(g.category);
   const b=i<3?'<span class="badge hot">HOT</span>':i<6?'<span class="badge">NEW</span>':"";
-  return `<a class="card" href="#/game/${g.slug}"><div class="th" style="background:linear-gradient(135deg,${c}33,#1c1c28)"><img loading="lazy" src="${esc(g.thumb)}" alt="" onerror="this.parentNode.classList.add('noimg')"><span class="fb" style="color:${c}">${esc(g.title)}</span>${b}</div><div class="meta"><b>${esc(g.title)}</b><small>${esc(g.category)}</small></div></a>`;
+  return `<a class="card" href="#/game/${g.slug}"><div class="th" style="background:linear-gradient(135deg,${c}33,#1c1c28)"><img loading="lazy" src="${esc(g.thumb)}" alt="" onerror="this.parentNode.classList.add('noimg')"><span class="fb" style="color:${c}">${esc(g.title)}</span>${b}</div><div class="meta"><b>${esc(g.title)}</b><small style="--c:${c}">${pi(g.category)}${esc(g.category)}</small></div></a>`;
 }
-function row(title,list,link){return list.length?`<section class="row"><div class="rh"><h2><span class="dot"></span>${title}</h2>${link?`<a href="${link}">See all &rarr;</a>`:""}</div><div class="lane">${list.map(card).join("")}</div></section>`:""}
-function cats(active){$("#cats").innerHTML=CATS.map(c=>`<button class="cat${c===active?" on":""}" data-c="${esc(c)}"><span aria-hidden="true">${ICON[c]||"&#9679;"}</span>${esc(c)}</button>`).join("")}
+function row(title,list,link,ic){return list.length?`<section class="row"><div class="rh"><h2 style="--c:${ic?col(ic)[0]:"var(--lime)"}">${pi(ic||"Star")}${title}</h2>${link?`<a href="${link}">See all &rarr;</a>`:""}</div><div class="lane">${list.map(card).join("")}</div></section>`:""}
+function cats(active){$("#cats").innerHTML=CATS.map(c=>`<button class="cat${c===active?" on":""}" data-c="${esc(c)}"><span class="em" aria-hidden="true">${EMO[c]||"🎮"}</span>${esc(c)}</button>`).join("")}
 function favCount(){$("#favn").textContent=favs.length}
 function home(){
   cats("All");
   const f=GAMES[0],hot=GAMES.slice(1,4);
   const groups=[...new Set(GAMES.map(g=>g.category))];
   $("#app").innerHTML=`<section class="hero">
-    <a class="feat" href="#/game/${f.slug}" style="${bg(f)}"><div class="in"><span class="kick">&#9733; Game of the day</span><h1>${esc(f.title)}</h1><p>${esc(f.description||`Jump into ${f.title}, one of the most played ${f.category.toLowerCase()} games on ArcadeVault right now.`)}</p><span class="cta">&#9654; Play now</span></div></a>
+    <a class="feat" href="#/game/${f.slug}" style="${bg(f)}"><div class="in"><span class="kick">Game of the day</span><h1>${esc(f.title)}</h1><p>Jump into ${esc(f.title)}, one of the most played ${esc(f.category.toLowerCase())} games on ArcadeVault right now.</p><span class="cta">&#9654; Play now</span></div></a>
     <div class="stack">${hot.map((g,i)=>`<a class="mini" href="#/game/${g.slug}" style="${bg(g)}"><i>#${i+2} TRENDING</i><span>${esc(g.title)}</span></a>`).join("")}</div>
   </section>`+
-  row("Continue playing",recent.map(bySlug).filter(Boolean))+
-  row("Trending now",GAMES.slice(0,12))+
-  `<section class="row"><div class="rh"><h2><span class="dot"></span>Pick your vibe</h2></div><div class="tiles">${groups.map(c=>{const [b,fg]=col(c);return `<button class="tile" data-c="${esc(c)}" style="background:${b};color:${fg}">${esc(c)}<small>${GAMES.filter(g=>g.category===c).length} games</small></button>`}).join("")}</div></section>`+
-  ["IO","Racing","Shooting","Action","Puzzle"].map(c=>row(`${c==="IO"?"IO":c} games`,GAMES.filter(g=>g.category===c),`#/cat/${c}`)).join("")+
+  row("Continue playing",recent.map(bySlug).filter(Boolean),"","Clock")+
+  row("Trending now",GAMES.slice(0,12),"","Star")+
+  `<section class="row"><div class="rh"><h2 style="--c:#ffffff">${pi("Arcade")}Genres</h2></div><div class="tiles">${groups.map(c=>{const [b,fg]=col(c);return `<button class="tile" data-c="${esc(c)}" style="--c:${b}">${esc(c)}${pi(c)}<small>${GAMES.filter(g=>g.category===c).length} games</small></button>`}).join("")}</div></section>`+
+  ["IO","Racing","Shooting","Action","Puzzle"].map(c=>row(`${c} games`,GAMES.filter(g=>g.category===c).slice(0,24),`#/cat/${c}`,c)).join("")+
   `<div class="ad">AD</div>`;
   document.title="ArcadeVault | Free Online Games, No Downloads";
 }
@@ -214,15 +282,17 @@ function game(slug){
   const more=GAMES.filter(x=>x.category===g.category&&x!==g).concat(GAMES.filter(x=>x.category!==g.category)).slice(0,8);
   const fav=favs.includes(slug);
   $("#app").innerHTML=`<div class="player" id="pl"><div>
-    <div class="frame" id="fr"><div class="start" style="${bg(g)}"><div class="c"><h2>${esc(g.title)}</h2><button class="cta" id="go">&#9654; Play</button></div></div></div>
-    <div class="tools"><button class="tb${fav?" on":""}" id="fav">&#9829; ${fav?"Saved":"Favorite"}</button><button class="tb" id="th">&#9645; Theater</button><button class="tb" id="fs">&#10530; Full screen</button><button class="tb" id="sh">&#10150; Share</button></div>
-    <div class="info"><h1>${esc(g.title)}</h1><span class="c">${esc(g.category)}</span><p>${esc(g.description||`Play ${g.title} free online, right in your browser on computer or phone. No download or sign-up.`)}</p>${g.instructions?`<p><b>Controls:</b> ${esc(g.instructions)}</p>`:""}</div>
+    <div class="frame" id="fr"><div class="start" style="${bg(g)}"><div class="c"><h2>${esc(g.title)}</h2><button class="cta" id="go">&#9654; Play</button>${g.heavy?`<p class="adnote">Big game: it can take up to 30 seconds to load.</p>`:""}${window.AV_CONSENT==="necessary"?`<p class="adnote">This game is run by GameMonetize and may still show ads with their own cookies. <a href="#/privacy">Learn more</a></p>`:""}</div></div></div>
+    <div class="tools"><button class="tb${fav?" on":""}" id="fav"><span class="heart">&#9829;</span> ${fav?"Saved":"Favorite"}</button><button class="tb" id="th">&#9645; Theater</button><button class="tb" id="fs">&#10530; Full screen</button><button class="tb send" id="sh">&#10150; Send to a friend</button></div>
+    <div class="info"><h1>${esc(g.title)}</h1><span class="c" style="color:${col(g.category)[0]}">${pi(g.category)}${esc(g.category)}</span><p>${esc(g.description||`Play ${g.title} free online, right in your browser on computer or phone. No download or sign-up.`)}</p>${g.instructions?`<p><b>Controls:</b> ${esc(g.instructions)}</p>`:""}</div>
     </div><aside class="side"><h3>Play next</h3><div class="grid">${more.map(card).join("")}</div><div class="ad" style="min-height:250px">AD</div></aside></div>`;
   $("#go").onclick=()=>{$("#fr").innerHTML=`<iframe src="${esc(g.url)}" allow="autoplay; fullscreen; gamepad" allowfullscreen title="${esc(g.title)}"></iframe>`};
   $("#fs").onclick=()=>{const f=$("#fr");try{(f.requestFullscreen||f.webkitRequestFullscreen).call(f)}catch(e){}};
   $("#th").onclick=e=>{$("#pl").classList.toggle("theater");e.currentTarget.classList.toggle("on")};
-  $("#fav").onclick=e=>{favs=favs.includes(slug)?favs.filter(s=>s!==slug):[slug,...favs];store.set("av_favs",favs);favCount();const on=favs.includes(slug);e.currentTarget.classList.toggle("on",on);e.currentTarget.innerHTML="&#9829; "+(on?"Saved":"Favorite")};
-  $("#sh").onclick=e=>{const b=e.currentTarget;try{navigator.clipboard.writeText(location.href).then(()=>{b.innerHTML="&#10003; Link copied"}).catch(()=>{})}catch(x){}};
+  $("#fav").onclick=e=>{favs=favs.includes(slug)?favs.filter(s=>s!==slug):[slug,...favs];store.set("av_favs",favs);favCount();const on=favs.includes(slug);e.currentTarget.classList.toggle("on",on);e.currentTarget.innerHTML="<span class=\"heart\">&#9829;</span> "+(on?"Saved":"Favorite")};
+  $("#sh").onclick=async e=>{const b=e.currentTarget,url=location.href.replace(/[?].*?(?=#)/,""),text="Bet you can't beat me at "+g.title+" on ArcadeVault";
+    if(navigator.share&&matchMedia("(hover:none)").matches){try{await navigator.share({title:g.title,text,url});return}catch(x){if(x&&x.name==="AbortError")return}}
+    try{await navigator.clipboard.writeText(text+" "+url);b.innerHTML="&#10003; Link copied to clipboard";setTimeout(()=>{b.innerHTML="&#10150; Send to a friend"},2500)}catch(x){let i=$("#shl");if(!i){i=document.createElement("input");i.id="shl";i.readOnly=true;i.setAttribute("aria-label","Game link");b.parentNode.after(i)}i.value=url;i.focus();i.select();b.innerHTML="Copy the link below"}};
   document.title=`${g.title} | Play Free on ArcadeVault`;scrollTo(0,0);
 }
 function saveBox(){
@@ -242,8 +312,16 @@ function route(){
   if(h.startsWith("/game/"))return game(h.slice(6));
   if(h.startsWith("/cat/")){const c=h.slice(5),l=GAMES.filter(g=>g.category===c);return listPage(`${esc(c)} games`,`${l.length} free ${esc(c.toLowerCase())} games. Click any game to play.`,l,c)}
   if(h==="/favorites"){listPage("Your favorites","Games you save show up here on this device.",favs.map(bySlug).filter(Boolean),"");return saveBox()}
-  if(h==="/about")return info("About","<p>ArcadeVault is a free collection of browser games. Every game runs instantly, no downloads or accounts.</p>");
-  if(h==="/privacy")return info("Privacy","<p>We don't ask for accounts. Favorites and recently played games are saved only in your browser. Games and ads are served by third parties that may use cookies. Visitors under 13 only get non-personalized ads.</p>");
+  if(h==="/about")return info("About",`<p>ArcadeVault is a free collection of browser games. Every game runs instantly, with no downloads or accounts.</p><h2>Contact</h2><p>Questions, a game that won't load, or a rights request about a game: email <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>`);
+  if(h==="/privacy")return info("Privacy",`<p>Last updated December 2026.</p>
+<h2>What we keep</h2><p>ArcadeVault has no accounts and no sign-up. Your favorites, recently played games and the birth year answer (stored only as "under 13" or not) are saved in your own browser's storage. They never leave your device unless you copy a save code yourself. Clearing your browser data deletes them.</p>
+<h2>Third parties</h2><p>Games are loaded from GameMonetize and run in a frame from their servers. GameMonetize and its ad partners may show ads in games and may use cookies or similar tools to do so. Fonts are loaded from Google Fonts, which receives your IP address. Their own privacy policies apply to what they collect.</p>
+<h2>Children</h2><p>We don't knowingly collect personal information from anyone. Visitors who say they are under 13 are marked for non-personalized ads only.</p>
+<h2>Your choices</h2><p>Visitors in Europe and the UK are asked whether to allow personalized ads, and anyone can change that answer with Cookie settings at the bottom of every page. Games are run by GameMonetize inside their own frame, so they may still show ads that use their cookies; their privacy policy covers those. You can also block or delete cookies in your browser settings. To ask a question about your data, email <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>`);
+  if(h==="/terms")return info("Terms",`<p>Last updated December 2026.</p>
+<p>ArcadeVault is free to use. Games are made by third-party developers and provided through GameMonetize; their names and art belong to their owners, and we don't guarantee any game will work or stay available.</p>
+<p>Don't try to break, overload or scrape the site. The site is provided as is, without warranties, and we aren't liable for losses from using it.</p>
+<h2>Rights requests</h2><p>If you own a game or content on this site and want it removed, email <a href="mailto:${CONTACT}">${CONTACT}</a> with the game's link and we will take it down.</p>`);
   home();
 }
 $("#cats").onclick=e=>{const b=e.target.closest(".cat");if(!b)return;q="";$("#q").value="";const t=b.dataset.c==="All"?"#/":"#/cat/"+encodeURIComponent(b.dataset.c);if(location.hash===t)route();else location.hash=t};
@@ -256,7 +334,20 @@ if(age===null){const s=$("#yr"),y=new Date().getFullYear();for(let i=y;i>=y-100;
   s.onchange=()=>{$("#gok").disabled=!s.value};
   $("#gform").onsubmit=e=>{e.preventDefault();const u13=(y-Number(s.value))<13;store.set("av_age",{u13});window.AV_NPA=u13;$("#gate").hidden=true}}
 else window.AV_NPA=!!age.u13;
+/* cookie consent: shown to visitors in Europe and the UK (by time zone), choice saved in this browser; window.AV_CONSENT is "all" or "necessary" for the ad setup */
+const EU=/^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)$)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||"");
+const ck=store.get("av_consent",null);window.AV_CONSENT=ck?ck.v:(EU?"necessary":"all");
+const showCk=()=>{$("#ck").hidden=false};
+const setCk=v=>{store.set("av_consent",{v,t:Date.now()});window.AV_CONSENT=v;$("#ck").hidden=true;route()};
+$("#ckyes").onclick=()=>setCk("all");$("#ckno").onclick=()=>setCk("necessary");
+$("#ckopen").onclick=showCk;
+if(!ck&&EU){if($("#gate").hidden)showCk();else $("#gform").addEventListener("submit",()=>setTimeout(showCk,50))}
+{const c=$("#cats"),L=$("#cal"),R=$("#car"),upd=()=>{L.hidden=c.scrollLeft<4;R.hidden=c.scrollLeft+c.clientWidth>=c.scrollWidth-4};
+  L.onclick=()=>c.scrollBy({left:-c.clientWidth*.7});R.onclick=()=>c.scrollBy({left:c.clientWidth*.7});
+  c.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);new MutationObserver(upd).observe(c,{childList:true});
+  c.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&c.scrollWidth>c.clientWidth){e.preventDefault();c.scrollLeft+=e.deltaY}},{passive:false})}
 favCount();
+document.getElementById("yr2").textContent=new Date().getFullYear();
 fetch("games.json").then(r=>r.json()).then(d=>{GAMES=d;const have=new Set(d.map(g=>g.category));CATS=["All",...ORDER.filter(c=>have.has(c)),...[...have].filter(c=>!ORDER.includes(c)).sort()];route()}).catch(()=>{$("#app").innerHTML='<p class="empty">Games failed to load. Refresh the page.</p>'});
 }
 </script>

@@ -1,28 +1,59 @@
-// Runs on every Netlify deploy: pulls up to 1,000 games from the GameMonetize feed into games.json,
-// tags .io-style games, and puts trending styles (io, survival, shooters, driving, stickman, animals) first.
-// If the feed can't be reached, the games.json already in the folder is kept.
-import { writeFileSync } from "node:fs";
-const PAGES = 10, PER_PAGE = 100;
-const HOT = /\.io\b|\bio\b|snake|surviv|battle|arena|royale|zombie|shoot|sniper|gun|stickman|drift|drive|moto|stunt|car|race|wrestl|brawl|animal|dino|monkey|run\b|parkour|obby/i;
+// Runs on every Netlify deploy: refreshes games.json with up to 1,000 of GameMonetize's most played games.
+// games.json in the repo is already a full list, so a deploy never depends on the feed answering:
+// if the feed is down, rate limited, or returns fewer games than we already have, the existing file is kept.
+import { readFileSync, writeFileSync } from "node:fs";
+
+const MAX = 1000;
+const FEEDS = [
+  "https://rss.gamemonetize.com/rssfeed.php?format=json&category=All&type=html5&popularity=mostplayed&company=All&amount=All",
+  "https://gamemonetize.com/feed.php?format=0&num=100&page=1",
+];
 const IO = /\.io\b|\bio\b|snake|arena|royale|multiplayer/i;
+const CAT = { Puzzles: "Puzzle", ".IO": "IO", Boys: "Action", Girls: "Dress Up", "2 Player": "Multiplayer", Bejeweled: "Puzzle", Soccer: "Sports", Cooking: "Hypercasual" };
 const slug = t => t.toLowerCase().replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const clean = t => String(t || "").replace(/&ndash;/g, "-").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const short = (t, n) => (t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "..." : t);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function get(url) {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (ArcadeVault build)", Accept: "application/json" } });
+      if (res.ok) {
+        const list = JSON.parse(await res.text());
+        if (Array.isArray(list) && list.length) return list;
+      }
+      console.log(`Feed answered ${res.status}, try ${i + 1} of 3`);
+    } catch (e) { console.log(`Feed error (${e.message}), try ${i + 1} of 3`); }
+    await sleep(4000 * (i + 1));
+  }
+  return [];
+}
+
+let flags = { broken: [], heavy: [] };
+try { flags = JSON.parse(readFileSync("game-flags.json", "utf8")); } catch (e) {}
+const BROKEN = new Set(flags.broken), HEAVY = new Set(flags.heavy);
+
+let current = [];
+try { current = JSON.parse(readFileSync("games.json", "utf8")); } catch (e) {}
+
+let raw = [];
+for (const url of FEEDS) { raw = await get(url); if (raw.length) break; }
+
 const all = [], seen = new Set();
-try {
-  for (let p = 1; p <= PAGES; p++) {
-    const res = await fetch(`https://gamemonetize.com/feed.php?format=0&num=${PER_PAGE}&page=${p}`);
-    const list = await res.json();
-    if (!Array.isArray(list) || !list.length) break;
-    for (const g of list) {
-      const title = clean(g.title);
-      let s = slug(title); if (!s || seen.has(s)) s += "-" + String(g.id).slice(0, 4); seen.add(s);
-      all.push({ id: g.id, slug: s, title, category: IO.test(title) ? "IO" : g.category, url: g.url, thumb: g.thumb,
-        description: clean(g.description), instructions: clean(g.instructions), hot: HOT.test(title) });
-    }
-  }
-  if (all.length) {
-    all.sort((a, b) => (b.hot - a.hot)); // stable: keeps the feed's order inside each group
-    writeFileSync("games.json", JSON.stringify(all));
-    console.log(`games.json: ${all.length} games, ${all.filter(g => g.hot).length} trending-style`);
-  }
-} catch (e) { console.log("Feed not reachable, keeping existing games.json:", e.message); }
+for (const g of raw) {
+  const title = clean(g.title);
+  if (!title || !g.url || !g.thumb || BROKEN.has(g.url)) continue;
+  let s = slug(title); if (!s || seen.has(s)) s += "-" + String(g.id).slice(0, 4); if (seen.has(s)) continue; seen.add(s);
+  const cat = IO.test(title) ? "IO" : (CAT[g.category] || g.category || "Arcade");
+  all.push({ id: String(g.id), slug: s, title, category: cat, url: g.url, thumb: g.thumb,
+    description: short(clean(g.description), 320), instructions: short(clean(g.instructions), 200), ...(HEAVY.has(g.url) ? { heavy: 1 } : {}) });
+  if (all.length >= MAX) break;
+}
+
+if (all.length >= current.length || all.length >= 300) {
+  writeFileSync("games.json", JSON.stringify(all));
+  console.log(`games.json: ${all.length} games`);
+} else {
+  console.log(`Feed gave ${all.length} games, keeping the existing ${current.length}`);
+}
