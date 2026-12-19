@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ArcadeVault | Free Online Games, No Downloads</title>
+<title>ArcadeVault | Free Unblocked Games Online, No Downloads</title>
 <meta name="claude:search" content="A free browser games portal for teens and adults, like Poki or CrazyGames. Dark arcade look with lime and hot pink, a bank-vault-door logo with an arcade button in the middle, a featured game hero, trending and category rows, favorites, recently played, search and a game page with theater mode.">
-<meta name="description" content="Play free online games in your browser. Racing, shooters, io games, action and puzzle. No downloads, no sign-up.">
+<meta name="description" content="Play free unblocked games online in your browser. Racing, shooters, io games, action and puzzle. No downloads, no sign-up, works on Chromebook.">
+<link rel="canonical" href="https://arcadevaultgames.com/">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -109,6 +110,7 @@ main{padding-bottom:40px}
 .noimg .fb{display:grid}
 .badge{position:absolute;top:8px;left:8px;font:400 .66rem var(--disp);padding:3px 7px;border-radius:6px;background:rgba(9,9,13,.82);color:var(--lime)}
 .badge.hot{background:var(--pink);color:#fff}
+.badge.slow{left:auto;right:8px;background:#ffb020;color:#111}
 .meta{padding:9px 12px 11px}
 .meta b{display:block;font-weight:800;font-size:.93rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta small{color:var(--mut);font-size:.78rem;display:flex;align-items:center;gap:5px}
@@ -173,7 +175,7 @@ footer .legal nav{padding:0;font-weight:500;gap:8px 18px}
     <div><a class="logo" href="#/"><img src="logo.svg" alt="" width="36" height="36"><span class="wm">Arcade<b>Vault</b></span></a><p>Free browser games, no downloads. Games are made by their developers and provided through GameMonetize and Playgama. Game names and art belong to their owners.</p></div>
     <nav aria-label="Site"><a href="#/">Home</a><a href="#/favorites">Favorites</a><a href="#/about">About</a></nav>
   </div>
-  <div class="wrap legal"><span>&copy; <span id="yr2"></span> ArcadeVault</span><nav aria-label="Legal"><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/about">Contact</a><button type="button" id="ckopen">Cookie settings</button></nav></div>
+  <div class="wrap legal"><span>&copy; <span id="yr2"></span> ArcadeVault</span><nav aria-label="Legal"><a href="/unblocked-games/">Unblocked games</a><a href="/games/">All games</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/about">Contact</a><button type="button" id="ckopen">Cookie settings</button></nav></div>
 </footer>
 
 <style>
@@ -251,14 +253,14 @@ const bg=g=>`background-image:url('${esc(g.thumb)}'),linear-gradient(135deg,#3a1
 function card(g,i){
   const [c]=col(g.category);
   const b=i<3?'<span class="badge hot">HOT</span>':i<6?'<span class="badge">NEW</span>':"";
-  return `<a class="card" href="#/game/${g.slug}"><div class="th" style="background:linear-gradient(135deg,${c}33,#1c1c28)"><img loading="lazy" src="${esc(g.thumb)}" alt="" onerror="this.parentNode.classList.add('noimg')"><span class="fb" style="color:${c}">${esc(g.title)}</span>${b}</div><div class="meta"><b>${esc(g.title)}</b><small style="--c:${c}">${pi(g.category)}${esc(g.category)}</small></div></a>`;
+  return `<a class="card" href="#/game/${g.slug}"><div class="th" style="background:linear-gradient(135deg,${c}33,#1c1c28)"><img loading="lazy" src="${esc(g.thumb)}" alt="" onerror="this.parentNode.classList.add('noimg')"><span class="fb" style="color:${c}">${esc(g.title)}</span>${b}${g.heavy?'<span class="badge slow">SLOW LOAD</span>':""}</div><div class="meta"><b>${esc(g.title)}</b><small style="--c:${c}">${pi(g.category)}${esc(g.category)}</small></div></a>`;
 }
 function row(title,list,link,ic){return list.length?`<section class="row"><div class="rh"><h2 style="--c:${ic?col(ic)[0]:"var(--lime)"}">${pi(ic||"Star")}${title}</h2>${link?`<a href="${link}">See all &rarr;</a>`:""}</div><div class="lane">${list.map(card).join("")}</div></section>`:""}
 function cats(active){$("#cats").innerHTML=CATS.map(c=>`<button class="cat${c===active?" on":""}" data-c="${esc(c)}"><span class="em" aria-hidden="true">${EMO[c]||"🎮"}</span>${esc(c)}</button>`).join("")}
 function favCount(){$("#favn").textContent=favs.length}
 function home(){
   cats("All");
-  const f=GAMES[0],hot=GAMES.slice(1,4);
+  const f=POP.find(g=>!g.heavy)||GAMES[0],hot=GAMES.filter(g=>g!==f&&!g.heavy).slice(0,3);
   const groups=[...new Set(GAMES.map(g=>g.category))];
   $("#app").innerHTML=`<section class="hero">
     <a class="feat" href="#/game/${f.slug}" style="${bg(f)}"><div class="in"><span class="kick">Game of the day</span><h1>${esc(f.title)}</h1><p>Jump into ${esc(f.title)}, one of the most played ${esc(f.category.toLowerCase())} games on ArcadeVault right now.</p><span class="cta">&#9654; Play now</span></div></a>
@@ -269,7 +271,7 @@ function home(){
   `<section class="row"><div class="rh"><h2 style="--c:#ffffff">${pi("Arcade")}Genres</h2></div><div class="tiles">${groups.map(c=>{const [b,fg]=col(c);return `<button class="tile" data-c="${esc(c)}" style="--c:${b}">${esc(c)}${pi(c)}<small>${GAMES.filter(g=>g.category===c).length} games</small></button>`}).join("")}</div></section>`+
   ["IO","Racing","Shooting","Action","Puzzle"].map(c=>row(`${c} games`,GAMES.filter(g=>g.category===c).slice(0,24),`#/cat/${c}`,c)).join("")+
   `<div class="ad">AD</div>`;
-  document.title="ArcadeVault | Free Online Games, No Downloads";
+  document.title="ArcadeVault | Free Unblocked Games Online, No Downloads";
 }
 function listPage(title,sub,list,active){
   cats(active);
@@ -349,7 +351,7 @@ if(!ck&&EU){if($("#gate").hidden)showCk();else $("#gform").addEventListener("sub
 favCount();
 document.getElementById("yr2").textContent=new Date().getFullYear();
 /* pinned games show first in their category rows; everything else keeps the feed's most-played order */
-const PIN=["baldi-s-basics-v1-4-3","minicraft-imposter-war","minecraft-remake","temple-run-2","elastic-man","gta-new-york","gta-crime-simulator","crazy-gta-mercenary-driver","gta-v-stunt-sky-driver-2","temple-run-2-jungle-fall"];
+const PIN=["minicraft-imposter-war","minecraft-remake","temple-run-2","elastic-man","gta-new-york","gta-crime-simulator","crazy-gta-mercenary-driver","gta-v-stunt-sky-driver-2","temple-run-2-jungle-fall"];
 let POP=[];
 Promise.all([fetch("games.json").then(r=>r.json()),fetch("playgama-games.json").then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([a,b])=>{const d=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])d.push(a[i]);if(b[i])d.push(b[i])}POP=d;const pr=g=>{const i=PIN.indexOf(g.slug);return i<0?1e6:i};GAMES=d.map((g,i)=>[g,i]).sort((a,b)=>pr(a[0])-pr(b[0])||a[1]-b[1]).map(x=>x[0]);const have=new Set(d.map(g=>g.category));CATS=["All",...ORDER.filter(c=>have.has(c)),...[...have].filter(c=>!ORDER.includes(c)).sort()];route()}).catch(()=>{$("#app").innerHTML='<p class="empty">Games failed to load. Refresh the page.</p>'});
 }

@@ -1,5 +1,5 @@
 [build]
-  command = "node refresh-games.mjs"
+  command = "node refresh-games.mjs && node build-pages.mjs"
   publish = "."
 
 [[headers]]
