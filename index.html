@@ -219,7 +219,7 @@ footer .legal button:hover{color:var(--ink)}
 <script>
 {
 const EMO={All:"⭐",IO:"🌐",Action:"💥",Racing:"🏎️",Shooting:"🎯",Arcade:"🕹️",Puzzle:"🧩",Adventure:"🗺️",Multiplayer:"👥",Sports:"⚽",Fighting:"🥊","Dress Up":"👗",Clicker:"👆",Hypercasual:"⚡","3D":"🧊"};
-const CONTACT="hello@arcadevault.example"; /* TODO: replace with the real contact email before going live */
+const CONTACT="support@arcadevaultgames.com";
 const PX={All:["...#...","..###..","#######",".#####.","..###..",".##.##.","##...##"],
 IO:[".#####.","#.....#","#.#.#.#","#.....#","#.#.#.#","#.....#",".#####."],
 Action:["......#",".....##","....##.","#..##..",".###...","..#....","#.#...."],
@@ -286,7 +286,7 @@ function game(slug){
     <div class="tools"><button class="tb${fav?" on":""}" id="fav"><span class="heart">&#9829;</span> ${fav?"Saved":"Favorite"}</button><button class="tb" id="th">&#9645; Theater</button><button class="tb" id="fs">&#10530; Full screen</button><button class="tb send" id="sh">&#10150; Send to a friend</button></div>
     <div class="info"><h1>${esc(g.title)}</h1><span class="c" style="color:${col(g.category)[0]}">${pi(g.category)}${esc(g.category)}</span><p>${esc(g.description||`Play ${g.title} free online, right in your browser on computer or phone. No download or sign-up.`)}</p>${g.instructions?`<p><b>Controls:</b> ${esc(g.instructions)}</p>`:""}</div>
     </div><aside class="side"><h3>Play next</h3><div class="grid">${more.map(card).join("")}</div><div class="ad" style="min-height:250px">AD</div></aside></div>`;
-  $("#go").onclick=()=>{$("#fr").innerHTML=`<iframe src="${esc(g.url)}" allow="autoplay; fullscreen; gamepad" allowfullscreen title="${esc(g.title)}"></iframe>`};
+  $("#go").onclick=()=>{if(!/^https:\/\//.test(g.url))return;$("#fr").innerHTML=`<iframe src="${esc(g.url)}" allow="autoplay; fullscreen; gamepad" allowfullscreen title="${esc(g.title)}"></iframe>`};
   $("#fs").onclick=()=>{const f=$("#fr");try{(f.requestFullscreen||f.webkitRequestFullscreen).call(f)}catch(e){}};
   $("#th").onclick=e=>{$("#pl").classList.toggle("theater");e.currentTarget.classList.toggle("on")};
   $("#fav").onclick=e=>{favs=favs.includes(slug)?favs.filter(s=>s!==slug):[slug,...favs];store.set("av_favs",favs);favCount();const on=favs.includes(slug);e.currentTarget.classList.toggle("on",on);e.currentTarget.innerHTML="<span class=\"heart\">&#9829;</span> "+(on?"Saved":"Favorite")};
