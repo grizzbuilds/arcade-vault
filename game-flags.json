@@ -1,5 +1,5 @@
 {
- "note": "broken: games that redirect away, error, or need Flash (left out). heavy: old Unity games that take 20-30s to load.",
+ "note": "broken: games that redirect away, error, or need Flash (left out). heavy: old Unity games that take 20-30s to load. extra: hand-picked games added even when they are not in the most-played feed.",
  "broken": [
   "https://html5.gamemonetize.co/ya6quof6a1n40xzz3thz9xekh349abp8/",
   "https://html5.gamemonetize.co/zva6r0xr0cnux7dink8zpiy3a1ny0dqz/",
@@ -12,7 +12,23 @@
   "https://html5.gamemonetize.co/jokx28zvn951mgywlfxbdwxl7rglca8v/",
   "https://html5.gamemonetize.co/20qv2eol679xos3gu39edys4yvn2b8ed/",
   "https://html5.gamemonetize.co/6libmb2t6rbkp9622mgnzvfw4ki33rnh/",
-  "https://html5.gamemonetize.co/iiifrxhcnzl5laslqf3eaedtevjzb2bu/"
+  "https://html5.gamemonetize.co/iiifrxhcnzl5laslqf3eaedtevjzb2bu/",
+  "https://html5.gamemonetize.co/vy07es6s71vci1su3wzcqrp7e3ym0vtw/",
+  "https://html5.gamemonetize.co/ralnzjj3b624rjg6a31vl3m7tz7p8tf0/",
+  "https://html5.gamemonetize.co/ieco9m12x4vrouir7ytnupfddkucj1u2/",
+  "https://html5.gamemonetize.co/ura5go5y2lqurlc6zalyt1wm3jocax35/",
+  "https://html5.gamemonetize.co/bilg6x7fqqeq6rswg8dsz0qu4b7zignt/",
+  "https://html5.gamemonetize.co/bgkaq5jchbya9rff5jw6gnkwceukg16s/",
+  "https://html5.gamemonetize.co/i004avdmt9jezvey9tjvuzv9h1l2e9kx/",
+  "https://html5.gamemonetize.co/evckpufpla0xoqwf0ihlwvxy3pc04dzi/",
+  "https://html5.gamemonetize.co/du2cejdc5we8szc7vgfdatel08oxr0zg/",
+  "https://html5.gamemonetize.co/pscbfb3s6qfcjncj4wgpxb1uhtabs8k0/",
+  "https://html5.gamemonetize.co/gf8ve9ub8patlfqyyeplw3e40kjriymz/",
+  "https://html5.gamemonetize.co/uqzbzhkjckdjj96mn9sm0mcyoz68tagn/",
+  "https://html5.gamemonetize.co/o5n36b1vs9x75c4g9rn3w8kgz7b1m8ma/",
+  "https://html5.gamemonetize.co/kja7l2xcosoy30wwl47wv2x0qpl1d48v/",
+  "https://html5.gamemonetize.co/yh7iz2cy8s8bz4ny4cask4mos9qjro4p/",
+  "https://html5.gamemonetize.co/bs2466de0q7tdyhevlqw5djxerbabbzm/"
  ],
  "heavy": [
   "https://html5.gamemonetize.co/dayksem3hjbea9vsbklh6wqi213w9121/",
@@ -250,5 +266,18 @@
   "https://html5.gamemonetize.co/e2ool94yqbi2s6l4w3neebk209cdht1v/",
   "https://html5.gamemonetize.co/uhti3rj4s69rljjuoq8ufjcbc4onq0ak/",
   "https://html5.gamemonetize.co/0ogyrumsa2n7oym1uf757zw7fk1yp8zp/"
+ ],
+ "extra": [
+  {
+   "id": "gm-baldi-mod",
+   "slug": "baldi-s-basics-spoopy-mod",
+   "title": "Baldi's Basics Spoopy Mod",
+   "category": "Action",
+   "url": "https://html5.gamemonetize.co/fd6qrusnnv07q7hj8lu33f3y9ff8py2y/",
+   "thumb": "https://img.gamemonetize.com/fd6qrusnnv07q7hj8lu33f3y9ff8py2y/512x384.jpg",
+   "description": "A spooky fan-made take on Baldi's Basics. Collect the notebooks and get out of the school before Baldi catches you.",
+   "instructions": "WASD to move, mouse to look, click to interact. Best on a computer with a keyboard.",
+   "heavy": 1
+  }
  ]
 }

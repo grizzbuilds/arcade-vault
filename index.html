@@ -7,7 +7,18 @@
 <meta name="claude:search" content="A free browser games portal for teens and adults, like Poki or CrazyGames. Dark arcade look with lime and hot pink, a bank-vault-door logo with an arcade button in the middle, a featured game hero, trending and category rows, favorites, recently played, search and a game page with theater mode.">
 <meta name="description" content="Play free unblocked games online in your browser. Racing, shooters, io games, action and puzzle. No downloads, no sign-up, works on Chromebook.">
 <link rel="canonical" href="https://arcadevaultgames.com/">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#09090d">
+<meta name="apple-mobile-web-app-title" content="ArcadeVault">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ArcadeVault">
+<meta property="og:title" content="ArcadeVault | Free Unblocked Games Online">
+<meta property="og:description" content="1,700+ free games you can play right in your browser. No downloads, no sign-up.">
+<meta property="og:url" content="https://arcadevaultgames.com/">
+<meta property="og:image" content="https://arcadevaultgames.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://arcadevaultgames.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -55,7 +66,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(9,9,13,.9);backdrop-filt
 .cat:hover{color:var(--ink);border-color:#3a3a52}
 .cat.on{background:#1d2606;border-color:var(--lime);color:var(--lime)}
 .cat .em{font-size:1.05rem;line-height:1}
-@media (max-width:640px){.logo{font-size:1.1rem;gap:8px}.logo img{width:38px;height:38px}.hbtn .t{display:none}.bar{gap:10px}}
+@media (max-width:640px){.logo{font-size:1.1rem;gap:8px}.logo img{width:38px;height:38px}.hbtn .t{display:none}.bar{gap:10px 12px;flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px}.bar .hbtn{margin-left:auto}.bar .search{order:3;flex:1 1 100%;max-width:none;margin-left:0}}
 </style>
 <header>
   <div class="wrap bar">
@@ -351,7 +362,7 @@ if(!ck&&EU){if($("#gate").hidden)showCk();else $("#gform").addEventListener("sub
 favCount();
 document.getElementById("yr2").textContent=new Date().getFullYear();
 /* pinned games show first in their category rows; everything else keeps the feed's most-played order */
-const PIN=["minicraft-imposter-war","minecraft-remake","temple-run-2","elastic-man","gta-new-york","gta-crime-simulator","crazy-gta-mercenary-driver","gta-v-stunt-sky-driver-2","temple-run-2-jungle-fall"];
+const PIN=["baldi-s-basics-spoopy-mod","minicraft-imposter-war","minecraft-remake","temple-run-2","elastic-man","gta-new-york","gta-crime-simulator","crazy-gta-mercenary-driver","gta-v-stunt-sky-driver-2","temple-run-2-jungle-fall"];
 let POP=[];
 Promise.all([fetch("games.json").then(r=>r.json()),fetch("playgama-games.json").then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([a,b])=>{const d=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])d.push(a[i]);if(b[i])d.push(b[i])}POP=d;const pr=g=>{const i=PIN.indexOf(g.slug);return i<0?1e6:i};GAMES=d.map((g,i)=>[g,i]).sort((a,b)=>pr(a[0])-pr(b[0])||a[1]-b[1]).map(x=>x[0]);const have=new Set(d.map(g=>g.category));CATS=["All",...ORDER.filter(c=>have.has(c)),...[...have].filter(c=>!ORDER.includes(c)).sort()];route()}).catch(()=>{$("#app").innerHTML='<p class="empty">Games failed to load. Refresh the page.</p>'});
 }

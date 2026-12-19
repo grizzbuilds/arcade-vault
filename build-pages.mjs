@@ -37,11 +37,11 @@ p{margin:0 0 14px}.mut{color:var(--mut)}h2{margin:34px 0 14px;font-size:1.3rem}
 footer{margin-top:50px;border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);font-size:.9rem}footer a{color:var(--mut);margin-right:16px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}header nav{display:none}}`;
 
-const shell = ({ title, desc, path, body, ld }) => `<!DOCTYPE html>
+const shell = ({ title, desc, path, body, ld, image }) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${SITE}${path}"><link rel="icon" href="/logo.svg" type="image/svg+xml">
-<meta property="og:type" content="website"><meta property="og:site_name" content="ArcadeVault"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}${path}">
+<link rel="canonical" href="${SITE}${path}"><link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#09090d">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ArcadeVault"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${image || SITE + "/og-image.png"}"><meta name="twitter:card" content="summary_large_image">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}
 <style>${css}</style></head><body>
 <header><div class="w"><a class="logo" href="/"><img src="/logo.svg" alt="" width="34" height="34">Arcade<b>Vault</b></a><nav><a href="/">Home</a><a href="/unblocked-games/">Unblocked games</a><a href="/games/">All games</a><a href="/#/favorites">Favorites</a></nav></div></header>
@@ -69,7 +69,7 @@ ${g.instructions ? `<p><b>How to play:</b> ${esc(g.instructions)}</p>` : ""}
 ${more.length ? `<h2>More ${esc(c.toLowerCase())} games</h2><ul class="grid">${more.map(card).join("")}</ul>` : ""}`;
   const ld = { "@context": "https://schema.org", "@type": "VideoGame", name: g.title, url: `${SITE}/game/${g.slug}/`, image: g.thumb, description: desc, genre: c, gamePlatform: "Web browser", applicationCategory: "Game", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } };
   mkdirSync(`game/${g.slug}`, { recursive: true });
-  writeFileSync(`game/${g.slug}/index.html`, shell({ title: `${cut(g.title, 34)} Unblocked - Play Free | ArcadeVault`, desc, path: `/game/${g.slug}/`, body, ld }));
+  writeFileSync(`game/${g.slug}/index.html`, shell({ title: `${cut(g.title, 34)} Unblocked - Play Free | ArcadeVault`, desc, path: `/game/${g.slug}/`, body, ld, image: g.thumb }));
 }
 
 for (const c of cats) {

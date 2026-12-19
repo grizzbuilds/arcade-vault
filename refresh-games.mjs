@@ -30,7 +30,7 @@ async function get(url) {
   return [];
 }
 
-let flags = { broken: [], heavy: [] };
+let flags = { broken: [], heavy: [], extra: [] };
 try { flags = JSON.parse(readFileSync("game-flags.json", "utf8")); } catch (e) {}
 const BROKEN = new Set(flags.broken), HEAVY = new Set(flags.heavy);
 
@@ -51,6 +51,8 @@ for (const g of raw) {
   if (all.length >= MAX) break;
 }
 
+// hand-picked extras from game-flags.json (games that are not in the most-played feed)
+for (const e of flags.extra || []) if (e && e.url && !all.some(g => g.url === e.url)) all.push(e);
 if (all.length >= current.length || all.length >= 300) {
   writeFileSync("games.json", JSON.stringify(all));
   console.log(`games.json: ${all.length} games`);
