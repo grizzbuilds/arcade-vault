@@ -345,7 +345,7 @@ function game(slug){
   $("#fav").onclick=e=>{favs=favs.includes(slug)?favs.filter(s=>s!==slug):[slug,...favs];store.set("av_favs",favs);favCount();const on=favs.includes(slug);e.currentTarget.classList.toggle("on",on);e.currentTarget.innerHTML="<span class=\"heart\">&#9829;</span> "+(on?"Saved":"Favorite")};
   $("#sh").onclick=async e=>{const b=e.currentTarget,url=shareUrl("#/game/"+g.slug),text="Bet you can't beat me at "+g.title+" on ArcadeVault";
     if(navigator.share&&matchMedia("(hover:none)").matches){try{await navigator.share({title:g.title,text,url});return}catch(x){if(x&&x.name==="AbortError")return}}
-    try{await navigator.clipboard.writeText(text+" "+url);b.innerHTML="&#10003; Link copied to clipboard";setTimeout(()=>{b.innerHTML="&#10150; Send to a friend"},2500)}catch(x){let i=$("#shl");if(!i){i=document.createElement("input");i.id="shl";i.readOnly=true;i.setAttribute("aria-label","Game link");b.parentNode.after(i)}i.value=url;i.focus();i.select();b.innerHTML="Copy the link below"}};
+    try{await navigator.clipboard.writeText(url);b.innerHTML="&#10003; Link copied to clipboard";setTimeout(()=>{b.innerHTML="&#10150; Send to a friend"},2500)}catch(x){let i=$("#shl");if(!i){i=document.createElement("input");i.id="shl";i.readOnly=true;i.setAttribute("aria-label","Game link");b.parentNode.after(i)}i.value=url;i.focus();i.select();b.innerHTML="Copy the link below"}};
   document.title=`${g.title} | Play Free on ArcadeVault`;scrollTo(0,0);
 }
 function saveBox(){
@@ -420,7 +420,7 @@ let vPoll=0;
 async function vCheck(){if(vOpen)return;try{const r=await fetch("/api/ref?c="+vCode,{cache:"no-store"});if(!r.ok)return;const d=await r.json();if(d&&d.n>0)vUnlock()}catch(e){}}
 async function vShare(){const url=shareUrl(),text="4,000+ free games that work anywhere, even at school. Play with me on ArcadeVault:";let done=false;
   let how="copied";if(navigator.share&&matchMedia("(hover:none)").matches){try{await navigator.share({title:"ArcadeVault",text,url});done=true;how="shared"}catch(x){if(x&&x.name==="AbortError")return}}
-  if(!done){try{await navigator.clipboard.writeText(text+" "+url);done=true}catch(x){}}
+  if(!done){try{await navigator.clipboard.writeText(url);done=true}catch(x){}}
   const L=how==="shared"?"Link shared!":"Link copied!";vToast(vOpen?(done?L+" Thanks for sharing.":"Copy your link: "+url):(done?L+" The Vault unlocks when a friend opens it.":"Copy your link: "+url));
   if(!vOpen&&!vPoll){let n=0;vPoll=setInterval(()=>{if(vOpen||++n>40){clearInterval(vPoll);vPoll=0;return}vCheck()},15000)}}
 document.addEventListener("click",e=>{const s=e.target.closest("[data-share]");if(s){e.preventDefault();vShare();return}
