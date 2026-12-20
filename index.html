@@ -183,7 +183,7 @@ footer .legal{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-bet
 footer .legal nav{padding:0;font-weight:500;gap:8px 18px}
 </style>
 <footer>
-  <div class="wrap vban" id="vban"><div><b id="vbt">Unlock The Vault</b><p id="vbp">Share your link with a friend. When they open it, 6 secret games unlock for you.</p></div><button type="button" class="cta" data-share><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Share to unlock</span></button></div>
+  <div class="wrap vban" id="vban"><div><b id="vbt">Unlock The Vault</b><p id="vbp">Share your link with a friend. When they open it, 10 secret games unlock for you.</p></div><button type="button" class="cta" data-share><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Share to unlock</span></button></div>
   <div class="wrap top">
     <div><a class="logo" href="#/"><img src="logo.svg" alt="" width="36" height="36"><span class="wm">Arcade<b>Vault</b></span></a><p>Free browser games, no downloads. Games are made by their developers and provided through GameMonetize and Playgama. Game names and art belong to their owners.</p></div>
     <nav aria-label="Site"><a href="#/">Home</a><a href="#/favorites">Favorites</a><a href="#/about">About</a></nav>
@@ -392,17 +392,17 @@ favCount();
 document.getElementById("yr2").textContent=new Date().getFullYear();
 /* pinned games show first in their category rows; everything else keeps the feed's most-played order */
 const PIN=["brainrots-basics-plus","temple-run-2","elastic-man","gta-new-york","gta-crime-simulator"];
-const VAULT=["minecraft-remake","among-us-online-edition","minicraft-imposter-war","baldi-s-basics-spoopy-mod","baldi-99-nights-from-outside","pou-online"];
+const VAULT=["minecraft-remake","among-us-online-edition","minicraft-imposter-war","baldi-s-basics-spoopy-mod","baldi-99-nights-from-outside","pou-online","squid-game-challenge-3d","bitlife-life-simulator","subway-surfers-in-berlin","poppy-playtime-chapter-3"];
 const LKI='<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
 let vOpen=store.get("av_vault",false),vCode=store.get("av_code","");
 if(!/^[a-z0-9]{8}$/.test(vCode)){const a="abcdefghijkmnpqrstuvwxyz23456789",r=new Uint8Array(8);crypto.getRandomValues(r);vCode=[...r].map(x=>a[x%a.length]).join("");store.set("av_code",vCode)}
 const locked=g=>!vOpen&&VAULT.includes(g.slug);
 const shareUrl=(h="")=>"https://arcadevaultgames.com/?v="+vCode+h;
 function vaultRow(){const l=VAULT.map(bySlug).filter(Boolean);if(!l.length)return "";
-  return `<section class="row vrow"><div class="rh"><h2>${LKI}${vOpen?"The Vault: unlocked":"The Vault"}</h2>${vOpen?"":`<a href="#" data-share>Share to unlock &rarr;</a>`}</div><p class="vsub">${vOpen?"Thanks for sharing ArcadeVault. These are yours now.":"6 secret games. Share your link with a friend, and they unlock the moment your friend opens it."}</p><div class="lane">${l.map(card).join("")}</div></section>`}
+  return `<section class="row vrow"><div class="rh"><h2>${LKI}${vOpen?"The Vault: unlocked":"The Vault"}</h2>${vOpen?"":`<a href="#" data-share>Share to unlock &rarr;</a>`}</div><p class="vsub">${vOpen?"Thanks for sharing ArcadeVault. These are yours now.":`${VAULT.length} secret games. Share your link with a friend, and they unlock the moment your friend opens it.`}</p><div class="lane">${l.map(card).join("")}</div></section>`}
 function vToast(t){let e=document.querySelector(".vtoast");if(!e){e=document.createElement("div");e.className="vtoast";e.setAttribute("role","status");document.body.append(e)}e.textContent=t;clearTimeout(e._t);e._t=setTimeout(()=>e.remove(),4200)}
 function vBanner(){const t=$("#vbt"),p=$("#vbp");if(!t)return;if(vOpen){t.textContent="The Vault is unlocked";p.textContent="Thanks for sharing. Keep sending ArcadeVault to friends so they can play too."}document.querySelectorAll(".hshare .st,.vban .cta span").forEach(e=>e.textContent=vOpen?"Share ArcadeVault":"Share to unlock")}
-function vUnlock(){if(vOpen)return;vOpen=true;store.set("av_vault",true);vBanner();vToast("The Vault is unlocked! 6 secret games are yours.");if(GAMES.length)route()}
+function vUnlock(){if(vOpen)return;vOpen=true;store.set("av_vault",true);vBanner();vToast(`The Vault is unlocked! ${VAULT.length} secret games are yours.`);if(GAMES.length)route()}
 let vPoll=0;
 async function vCheck(){if(vOpen)return;try{const r=await fetch("/api/ref?c="+vCode,{cache:"no-store"});if(!r.ok)return;const d=await r.json();if(d&&d.n>0)vUnlock()}catch(e){}}
 async function vShare(){const url=shareUrl(),text="4,000+ free games that work anywhere, even at school. Play with me on ArcadeVault:";let done=false;
