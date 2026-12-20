@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="ArcadeVault">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ArcadeVault">
 <meta property="og:title" content="ArcadeVault | Free Unblocked Games Online">
-<meta property="og:description" content="4,000+ free games you can play right in your browser. No downloads, no sign-up.">
+<meta property="og:description" content="Nearly 2,000 hand-picked free games you can play right in your browser. No downloads, no sign-up.">
 <meta property="og:url" content="https://arcadevaultgames.com/">
 <meta property="og:image" content="https://arcadevaultgames.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://arcadevaultgames.com/og-image.png">
@@ -404,7 +404,7 @@ favCount();
 document.getElementById("yr2").textContent=new Date().getFullYear();
 /* pinned games show first in their category rows; everything else keeps the feed's most-played order */
 const PIN=["brainrots-basics-plus","temple-run-2","elastic-man","gta-new-york","gta-crime-simulator"];
-const VAULT=["bitlife-life-simulator","minecraft-remake","among-us-online-edition","squid-game-challenge-3d","subway-surfers-in-berlin","poppy-playtime-chapter-3","minicraft-imposter-war","pou-online","baldi-99-nights-from-outside","baldi-s-basics-spoopy-mod"];
+const VAULT=["minecraft-remake","among-us-online-edition","squid-game-challenge-3d","subway-surfers-in-berlin","poppy-playtime-chapter-3","minicraft-imposter-war","pou-online","talking-tom-gold-run-online","baldi-99-nights-from-outside","baldi-s-basics-spoopy-mod"];
 const LKI='<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
 let vOpen=store.get("av_vault",false),vCode=store.get("av_code","");
 if(!/^[a-z0-9]{8}$/.test(vCode)){const a="abcdefghijkmnpqrstuvwxyz23456789",r=new Uint8Array(8);crypto.getRandomValues(r);vCode=[...r].map(x=>a[x%a.length]).join("");store.set("av_code",vCode)}
@@ -417,7 +417,7 @@ function vBanner(){const t=$("#vbt"),p=$("#vbp");if(!t)return;if(vOpen){t.textCo
 function vUnlock(){if(vOpen)return;vOpen=true;store.set("av_vault",true);vBanner();vToast(`The Vault is unlocked! ${VAULT.length} secret games are yours.`);if(GAMES.length)route()}
 let vPoll=0;
 async function vCheck(){if(vOpen)return;try{const r=await fetch("/api/ref?c="+vCode,{cache:"no-store"});if(!r.ok)return;const d=await r.json();if(d&&d.n>0)vUnlock()}catch(e){}}
-async function vShare(){const url=shareUrl(),text="4,000+ free games that work anywhere, even at school. Play with me on ArcadeVault:";let done=false;
+async function vShare(){const url=shareUrl(),text="Tons of free games that work anywhere, even at school. Play with me on ArcadeVault:";let done=false;
   let how="copied";if(navigator.share&&matchMedia("(hover:none)").matches){try{await navigator.share({title:"ArcadeVault",text,url});done=true;how="shared"}catch(x){if(x&&x.name==="AbortError")return}}
   if(!done){try{await navigator.clipboard.writeText(url);done=true}catch(x){}}
   const L=how==="shared"?"Link shared!":"Link copied!";vToast(vOpen?(done?L+" Thanks for sharing.":"Copy your link: "+url):(done?L+" The Vault unlocks when a friend opens it.":"Copy your link: "+url));
