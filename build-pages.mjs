@@ -44,7 +44,7 @@ const shell = ({ title, desc, path, body, ld, image }) => `<!DOCTYPE html>
 <meta property="og:type" content="website"><meta property="og:site_name" content="ArcadeVault"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${image || SITE + "/og-image.png"}"><meta name="twitter:card" content="summary_large_image">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}
 <style>${css}</style></head><body>
-<header><div class="w"><a class="logo" href="/"><img src="/logo.svg" alt="" width="34" height="34">Arcade<b>Vault</b></a><nav><a href="/">Home</a><a href="/unblocked-games/">Unblocked games</a><a href="/games/">All games</a><a href="/#/favorites">Favorites</a></nav></div></header>
+<header><div class="w"><a class="logo" href="/"><img src="/logo.svg" alt="" width="34" height="34">Arcade<b>Vault</b></a><nav><a href="/">Home</a><a href="/games/">All games</a><a href="/#/favorites">Favorites</a></nav></div></header>
 <main class="w">${body}</main>
 <footer><div class="w"><a href="/#/about">Contact</a><a href="/#/privacy">Privacy</a><a href="/#/terms">Terms</a><span>&copy; ${new Date().getFullYear()} ArcadeVault. Games are made by their developers; names and art belong to their owners.</span></div></footer>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "779896f7bc604b378f79d8fbd516db56"}'></script>
@@ -83,7 +83,7 @@ for (const c of cats) {
 }
 
 mkdirSync("games", { recursive: true });
-writeFileSync("games/index.html", shell({ title: "All Free Online Games | ArcadeVault", desc: `Browse all ${list.length} free browser games on ArcadeVault by category.`, path: "/games/",
+writeFileSync("games/index.html", shell({ title: "All Free Unblocked Games Online | ArcadeVault", desc: `Browse all ${list.length} free unblocked browser games on ArcadeVault by category. No downloads, works on Chromebook, computer and phone.`, path: "/games/",
   body: `<h1>All games</h1><ul class="cats">${cats.map(c => `<li><a href="/category/${slugify(c)}/">${esc(c)} (${byCat[c].length})</a></li>`).join("")}</ul>
 ${cats.map(c => `<h2><a href="/category/${slugify(c)}/">${esc(c)} games</a></h2><ul class="grid">${byCat[c].slice(0, 12).map(card).join("")}</ul>`).join("")}` }));
 
