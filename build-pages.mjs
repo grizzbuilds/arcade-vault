@@ -38,7 +38,7 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:22px 0 40px;colo
 @media(max-width:760px){.hero{grid-template-columns:1fr}header nav{display:none}}`;
 
 const shell = ({ title, desc, path, body, ld, image }) => `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="google-adsense-account" content="ca-pub-1936106735207330">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${SITE}${path}"><link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#09090d">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ArcadeVault"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${image || SITE + "/og-image.png"}"><meta name="twitter:card" content="summary_large_image">
