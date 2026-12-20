@@ -362,7 +362,7 @@ if(!ck&&EU){if($("#gate").hidden)showCk();else $("#gform").addEventListener("sub
 favCount();
 document.getElementById("yr2").textContent=new Date().getFullYear();
 /* pinned games show first in their category rows; everything else keeps the feed's most-played order */
-const PIN=["brainrots-basics-plus","baldi-s-basics-spoopy-mod","baldi-99-nights-from-outside","minicraft-imposter-war","minecraft-remake","temple-run-2","elastic-man","gta-new-york","gta-crime-simulator","crazy-gta-mercenary-driver","gta-v-stunt-sky-driver-2","temple-run-2-jungle-fall"];
+const PIN=["brainrots-basics-plus","temple-run-2","elastic-man","gta-new-york","gta-crime-simulator"];
 let POP=[];
 Promise.all([fetch("games.json").then(r=>r.json()),fetch("playgama-games.json").then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([a,b])=>{const d=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])d.push(a[i]);if(b[i])d.push(b[i])}POP=d;const pr=g=>{const i=PIN.indexOf(g.slug);return i<0?1e6:i};GAMES=d.map((g,i)=>[g,i]).sort((a,b)=>pr(a[0])-pr(b[0])||a[1]-b[1]).map(x=>x[0]);const have=new Set(d.map(g=>g.category));CATS=["All",...ORDER.filter(c=>have.has(c)),...[...have].filter(c=>!ORDER.includes(c)).sort()];route()}).catch(()=>{$("#app").innerHTML='<p class="empty">Games failed to load. Refresh the page.</p>'});
 }
