@@ -47,6 +47,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\
 <header><div class="w"><a class="logo" href="/"><img src="/logo.svg" alt="" width="34" height="34">Arcade<b>Vault</b></a><nav><a href="/">Home</a><a href="/unblocked-games/">Unblocked games</a><a href="/games/">All games</a><a href="/#/favorites">Favorites</a></nav></div></header>
 <main class="w">${body}</main>
 <footer><div class="w"><a href="/#/about">Contact</a><a href="/#/privacy">Privacy</a><a href="/#/terms">Terms</a><span>&copy; ${new Date().getFullYear()} ArcadeVault. Games are made by their developers; names and art belong to their owners.</span></div></footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "779896f7bc604b378f79d8fbd516db56"}'></script>
 </body></html>`;
 
 const card = g => `<li><a href="/game/${g.slug}/"><img loading="lazy" src="${esc(g.thumb)}" alt="${esc(g.title)}" width="320" height="240">${esc(g.title)}</a></li>`;
