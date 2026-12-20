@@ -72,6 +72,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(9,9,13,.9);backdrop-filt
   <div class="wrap bar">
     <a class="logo" href="#/"><img src="logo.svg" alt="" width="48" height="48"><span class="wm">Arcade<b>Vault</b></span></a>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search games" aria-label="Search games" autocomplete="off"></label>
+    <button type="button" class="hbtn hshare" data-share aria-label="Share ArcadeVault to unlock The Vault"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="st">Share to unlock</span><span class="ss">Share</span></button>
     <a class="hbtn" href="#/favorites" aria-label="Favorites"><span class="heart" aria-hidden="true">&#9829;</span><span class="t">Favorites</span><span class="n" id="favn">0</span></a>
   </div>
   <div class="wrap catbar"><button type="button" class="ca l" id="cal" aria-label="Scroll genres left" hidden>&#8249;</button><nav class="cats" id="cats" aria-label="Categories"></nav><button type="button" class="ca r" id="car" aria-label="Scroll genres right" hidden>&#8250;</button></div>
@@ -182,6 +183,7 @@ footer .legal{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-bet
 footer .legal nav{padding:0;font-weight:500;gap:8px 18px}
 </style>
 <footer>
+  <div class="wrap vban" id="vban"><div><b id="vbt">Unlock The Vault</b><p id="vbp">Share your link with a friend. When they open it, 6 secret games unlock for you.</p></div><button type="button" class="cta" data-share><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Share to unlock</span></button></div>
   <div class="wrap top">
     <div><a class="logo" href="#/"><img src="logo.svg" alt="" width="36" height="36"><span class="wm">Arcade<b>Vault</b></span></a><p>Free browser games, no downloads. Games are made by their developers and provided through GameMonetize and Playgama. Game names and art belong to their owners.</p></div>
     <nav aria-label="Site"><a href="#/">Home</a><a href="#/favorites">Favorites</a><a href="#/about">About</a></nav>
@@ -198,6 +200,31 @@ footer .legal nav{padding:0;font-weight:500;gap:8px 18px}
 .ck button{height:42px;padding:0 16px;border-radius:11px;font-weight:700;font-size:.9rem;cursor:pointer;border:1px solid var(--line);background:var(--p2)}
 .ck button:hover{border-color:var(--ink)}
 .ck .yes{background:var(--lime);border-color:var(--lime);color:#111}
+/* share to unlock */
+.hshare{background:var(--lime);border-color:var(--lime);color:#111;box-shadow:0 4px 0 var(--lime-d)}
+.hshare:hover{filter:brightness(1.06)}.hshare:active{transform:translateY(2px);box-shadow:0 2px 0 var(--lime-d)}
+.hshare .lk{width:17px;height:17px}.hshare .ss{display:none}
+.lk{width:18px;height:18px;flex:none}
+.vban{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:30px;padding:22px 24px;border-radius:18px;border:1px solid rgba(198,255,0,.35);background:linear-gradient(120deg,rgba(198,255,0,.12),rgba(255,46,136,.10) 70%),var(--p1)}
+.vban b{font:400 1.2rem var(--disp);color:var(--lime)}.vban p{margin:6px 0 0;color:#d6d6e4;max-width:52ch}
+.vban .cta{height:48px}
+.th .lock{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:4px;text-align:center;padding:10px;background:linear-gradient(0deg,rgba(9,9,13,.92),rgba(9,9,13,.62)),repeating-linear-gradient(45deg,rgba(198,255,0,.07) 0 10px,transparent 10px 20px);backdrop-filter:blur(3px);color:var(--lime);border-bottom:2px solid var(--lime)}
+.th .lock .lk{width:30px;height:30px;filter:drop-shadow(0 2px 0 var(--lime-d))}
+.th .lock b{font:400 .9rem var(--disp);letter-spacing:.04em}
+.th .lock small{color:#e6e6f0;font-size:.74rem;font-weight:700}
+.card.locked:hover{border-color:var(--pink)}
+.vrow .rh h2{color:var(--lime)}
+.vsub{color:var(--mut);margin:-6px 0 14px;font-size:.92rem}
+.vlocked{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:linear-gradient(0deg,rgba(9,9,13,.97),rgba(9,9,13,.9)),var(--p1);color:var(--ink)}
+.vlocked>.lk{width:46px;height:46px;color:var(--lime)}
+.vlocked h2{font:400 1.5rem var(--disp);margin:0}
+.vlocked p{margin:0;color:#d6d6e4;max-width:44ch}
+.vlink{display:flex;gap:8px;width:min(420px,100%)}
+.vlink input{flex:1;min-width:0;height:42px;border-radius:11px;border:1px solid var(--line);background:var(--p2);color:var(--ink);padding:0 12px;font:15px Inter,sans-serif}
+.vlink button{height:42px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--p2);font-weight:700;cursor:pointer}
+.vtoast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:var(--lime);color:#111;font:400 .95rem var(--disp);padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px -10px rgba(198,255,0,.6);max-width:calc(100% - 32px);text-align:center}
+@media (max-width:640px){.hshare .st{display:none}.hshare .ss{display:inline}.vban{padding:18px}.bar .hbtn.hshare{margin-left:auto}.bar .hbtn.hshare~.hbtn{margin-left:0}.hbtn{padding:0 12px}}
+
 .ck .yes:hover{border-color:var(--lime);filter:brightness(1.05)}
 .adnote{position:relative;margin:14px 0 0;font-size:.82rem;color:#b8b8c8;max-width:40ch}
 .adnote a{color:var(--lime);text-decoration:underline}
@@ -264,21 +291,22 @@ const bg=g=>`background-image:url('${esc(g.thumb)}'),linear-gradient(135deg,#3a1
 function card(g,i){
   const [c]=col(g.category);
   const b=i<3?'<span class="badge hot">HOT</span>':i<6?'<span class="badge">NEW</span>':"";
-  return `<a class="card" href="#/game/${g.slug}"><div class="th" style="background:linear-gradient(135deg,${c}33,#1c1c28)"><img loading="lazy" src="${esc(g.thumb)}" alt="" onerror="this.parentNode.classList.add('noimg')"><span class="fb" style="color:${c}">${esc(g.title)}</span>${b}${g.heavy?'<span class="badge slow">SLOW LOAD</span>':""}</div><div class="meta"><b>${esc(g.title)}</b><small style="--c:${c}">${pi(g.category)}${esc(g.category)}</small></div></a>`;
+  return `<a class="card${locked(g)?" locked":""}" href="#/game/${g.slug}"><div class="th" style="background:linear-gradient(135deg,${c}33,#1c1c28)"><img loading="lazy" src="${esc(g.thumb)}" alt="" onerror="this.parentNode.classList.add('noimg')"><span class="fb" style="color:${c}">${esc(g.title)}</span>${locked(g)?"":b}${g.heavy&&!locked(g)?'<span class="badge slow">SLOW LOAD</span>':""}${locked(g)?`<span class="lock"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><b>LOCKED</b><small>Share to unlock</small></span>`:""}</div><div class="meta"><b>${esc(g.title)}</b><small style="--c:${c}">${pi(g.category)}${esc(g.category)}</small></div></a>`;
 }
 function row(title,list,link,ic){return list.length?`<section class="row"><div class="rh"><h2 style="--c:${ic?col(ic)[0]:"var(--lime)"}">${pi(ic||"Star")}${title}</h2>${link?`<a href="${link}">See all &rarr;</a>`:""}</div><div class="lane">${list.map(card).join("")}</div></section>`:""}
 function cats(active){$("#cats").innerHTML=CATS.map(c=>`<button class="cat${c===active?" on":""}" data-c="${esc(c)}"><span class="em" aria-hidden="true">${EMO[c]||"🎮"}</span>${esc(c)}</button>`).join("")}
 function favCount(){$("#favn").textContent=favs.length}
 function home(){
   cats("All");
-  const f=POP.find(g=>!g.heavy)||GAMES[0],hot=GAMES.filter(g=>g!==f&&!g.heavy).slice(0,3);
+  const f=POP.find(g=>!g.heavy&&!VAULT.includes(g.slug))||GAMES[0],hot=GAMES.filter(g=>g!==f&&!g.heavy&&!VAULT.includes(g.slug)).slice(0,3);
   const groups=[...new Set(GAMES.map(g=>g.category))];
   $("#app").innerHTML=`<section class="hero">
     <a class="feat" href="#/game/${f.slug}" style="${bg(f)}"><div class="in"><span class="kick">Game of the day</span><h1>${esc(f.title)}</h1><p>Jump into ${esc(f.title)}, one of the most played ${esc(f.category.toLowerCase())} games on ArcadeVault right now.</p><span class="cta">&#9654; Play now</span></div></a>
     <div class="stack">${hot.map((g,i)=>`<a class="mini" href="#/game/${g.slug}" style="${bg(g)}"><i>#${i+2} TRENDING</i><span>${esc(g.title)}</span></a>`).join("")}</div>
   </section>`+
   row("Continue playing",recent.map(bySlug).filter(Boolean),"","Clock")+
-  row("Trending now",GAMES.slice(0,12),"","Star")+
+  row("Trending now",GAMES.filter(g=>!VAULT.includes(g.slug)).slice(0,12),"","Star")+
+  vaultRow()+
   `<section class="row"><div class="rh"><h2 style="--c:#ffffff">${pi("Arcade")}Genres</h2></div><div class="tiles">${groups.map(c=>{const [b,fg]=col(c);return `<button class="tile" data-c="${esc(c)}" style="--c:${b}">${esc(c)}${pi(c)}<small>${GAMES.filter(g=>g.category===c).length} games</small></button>`}).join("")}</div></section>`+
   ["IO","Racing","Shooting","Action","Puzzle"].map(c=>row(`${c} games`,GAMES.filter(g=>g.category===c).slice(0,24),`#/cat/${c}`,c)).join("")+
   `<div class="ad">AD</div>`;
@@ -299,11 +327,12 @@ function game(slug){
     <div class="tools"><button class="tb${fav?" on":""}" id="fav"><span class="heart">&#9829;</span> ${fav?"Saved":"Favorite"}</button><button class="tb" id="th">&#9645; Theater</button><button class="tb" id="fs">&#10530; Full screen</button><button class="tb send" id="sh">&#10150; Send to a friend</button></div>
     <div class="info"><h1>${esc(g.title)}</h1><span class="c" style="color:${col(g.category)[0]}">${pi(g.category)}${esc(g.category)}</span><p>${esc(g.description||`Play ${g.title} free online, right in your browser on computer or phone. No download or sign-up.`)}</p>${g.instructions?`<p><b>Controls:</b> ${esc(g.instructions)}</p>`:""}</div>
     </div><aside class="side"><h3>Play next</h3><div class="grid">${more.map(card).join("")}</div><div class="ad" style="min-height:250px">AD</div></aside></div>`;
-  $("#go").onclick=()=>{if(!/^https:\/\//.test(g.url))return;$("#fr").innerHTML=`<iframe src="${esc(g.url)}" allow="autoplay; fullscreen; gamepad" allowfullscreen title="${esc(g.title)}"></iframe>`};
+  if(locked(g)){$("#fr").insertAdjacentHTML("beforeend",`<div class="vlocked"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><h2>${esc(g.title)} is in The Vault</h2><p>Share your ArcadeVault link with a friend. As soon as they open it, this game and the rest of The Vault unlock for you.</p><button type="button" class="cta" data-share><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Share to unlock</span></button><div class="vlink"><input readonly value="${esc(shareUrl())}" aria-label="Your share link"><button type="button" data-copy>Copy</button></div></div>`)}
+  $("#go").onclick=()=>{if(locked(g))return;if(!/^https:\/\//.test(g.url))return;$("#fr").innerHTML=`<iframe src="${esc(g.url)}" allow="autoplay; fullscreen; gamepad" allowfullscreen title="${esc(g.title)}"></iframe>`};
   $("#fs").onclick=()=>{const f=$("#fr");try{(f.requestFullscreen||f.webkitRequestFullscreen).call(f)}catch(e){}};
   $("#th").onclick=e=>{$("#pl").classList.toggle("theater");e.currentTarget.classList.toggle("on")};
   $("#fav").onclick=e=>{favs=favs.includes(slug)?favs.filter(s=>s!==slug):[slug,...favs];store.set("av_favs",favs);favCount();const on=favs.includes(slug);e.currentTarget.classList.toggle("on",on);e.currentTarget.innerHTML="<span class=\"heart\">&#9829;</span> "+(on?"Saved":"Favorite")};
-  $("#sh").onclick=async e=>{const b=e.currentTarget,url=location.href.replace(/[?].*?(?=#)/,""),text="Bet you can't beat me at "+g.title+" on ArcadeVault";
+  $("#sh").onclick=async e=>{const b=e.currentTarget,url=shareUrl("#/game/"+g.slug),text="Bet you can't beat me at "+g.title+" on ArcadeVault";
     if(navigator.share&&matchMedia("(hover:none)").matches){try{await navigator.share({title:g.title,text,url});return}catch(x){if(x&&x.name==="AbortError")return}}
     try{await navigator.clipboard.writeText(text+" "+url);b.innerHTML="&#10003; Link copied to clipboard";setTimeout(()=>{b.innerHTML="&#10150; Send to a friend"},2500)}catch(x){let i=$("#shl");if(!i){i=document.createElement("input");i.id="shl";i.readOnly=true;i.setAttribute("aria-label","Game link");b.parentNode.after(i)}i.value=url;i.focus();i.select();b.innerHTML="Copy the link below"}};
   document.title=`${g.title} | Play Free on ArcadeVault`;scrollTo(0,0);
@@ -329,7 +358,7 @@ function route(){
   if(h==="/privacy")return info("Privacy",`<p>Last updated December 2026.</p>
 <h2>What we keep</h2><p>ArcadeVault has no accounts and no sign-up. Your favorites, recently played games and the birth year answer (stored only as "under 13" or not) are saved in your own browser's storage. They never leave your device unless you copy a save code yourself. Clearing your browser data deletes them.</p>
 <h2>Third parties</h2><p>Games are loaded from GameMonetize and Playgama and run in a frame from their servers. GameMonetize, Playgama and their ad partners may show ads in games and may use cookies or similar tools to do so. Fonts are loaded from Google Fonts, which receives your IP address. Their own privacy policies apply to what they collect.</p>
-<h2>Children</h2><p>We don't knowingly collect personal information from anyone. Visitors who say they are under 13 are marked for non-personalized ads only.</p>
+<h2>Share to unlock</h2><p>If you use Share to unlock, your browser makes a random code (no name, email or other personal information) and puts it in your share link. When someone opens that link, the site adds 1 to that code\'s count. The count is all that is stored.</p><h2>Children</h2><p>We don't knowingly collect personal information from anyone. Visitors who say they are under 13 are marked for non-personalized ads only.</p>
 <h2>Your choices</h2><p>Visitors in Europe and the UK are asked whether to allow personalized ads, and anyone can change that answer with Cookie settings at the bottom of every page. Games are run by GameMonetize or Playgama inside their own frame, so they may still show ads that use their cookies; their privacy policy covers those. You can also block or delete cookies in your browser settings. To ask a question about your data, email <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>`);
   if(h==="/terms")return info("Terms",`<p>Last updated December 2026.</p>
 <p>ArcadeVault is free to use. Games are made by third-party developers and provided through GameMonetize and Playgama; their names and art belong to their owners, and we don't guarantee any game will work or stay available.</p>
@@ -363,6 +392,29 @@ favCount();
 document.getElementById("yr2").textContent=new Date().getFullYear();
 /* pinned games show first in their category rows; everything else keeps the feed's most-played order */
 const PIN=["brainrots-basics-plus","temple-run-2","elastic-man","gta-new-york","gta-crime-simulator"];
+const VAULT=["minecraft-remake","among-us-online-edition","minicraft-imposter-war","baldi-s-basics-spoopy-mod","baldi-99-nights-from-outside","pou-online"];
+const LKI='<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+let vOpen=store.get("av_vault",false),vCode=store.get("av_code","");
+if(!/^[a-z0-9]{8}$/.test(vCode)){const a="abcdefghijkmnpqrstuvwxyz23456789",r=new Uint8Array(8);crypto.getRandomValues(r);vCode=[...r].map(x=>a[x%a.length]).join("");store.set("av_code",vCode)}
+const locked=g=>!vOpen&&VAULT.includes(g.slug);
+const shareUrl=(h="")=>"https://arcadevaultgames.com/?v="+vCode+h;
+function vaultRow(){const l=VAULT.map(bySlug).filter(Boolean);if(!l.length)return "";
+  return `<section class="row vrow"><div class="rh"><h2>${LKI}${vOpen?"The Vault: unlocked":"The Vault"}</h2>${vOpen?"":`<a href="#" data-share>Share to unlock &rarr;</a>`}</div><p class="vsub">${vOpen?"Thanks for sharing ArcadeVault. These are yours now.":"6 secret games. Share your link with a friend, and they unlock the moment your friend opens it."}</p><div class="lane">${l.map(card).join("")}</div></section>`}
+function vToast(t){let e=document.querySelector(".vtoast");if(!e){e=document.createElement("div");e.className="vtoast";e.setAttribute("role","status");document.body.append(e)}e.textContent=t;clearTimeout(e._t);e._t=setTimeout(()=>e.remove(),4200)}
+function vBanner(){const t=$("#vbt"),p=$("#vbp");if(!t)return;if(vOpen){t.textContent="The Vault is unlocked";p.textContent="Thanks for sharing. Keep sending ArcadeVault to friends so they can play too."}document.querySelectorAll(".hshare .st,.vban .cta span").forEach(e=>e.textContent=vOpen?"Share ArcadeVault":"Share to unlock")}
+function vUnlock(){if(vOpen)return;vOpen=true;store.set("av_vault",true);vBanner();vToast("The Vault is unlocked! 6 secret games are yours.");if(GAMES.length)route()}
+let vPoll=0;
+async function vCheck(){if(vOpen)return;try{const r=await fetch("/api/ref?c="+vCode,{cache:"no-store"});if(!r.ok)return;const d=await r.json();if(d&&d.n>0)vUnlock()}catch(e){}}
+async function vShare(){const url=shareUrl(),text="4,000+ free games that work anywhere, even at school. Play with me on ArcadeVault:";let done=false;
+  if(navigator.share&&matchMedia("(hover:none)").matches){try{await navigator.share({title:"ArcadeVault",text,url});done=true}catch(x){if(x&&x.name==="AbortError")return}}
+  if(!done){try{await navigator.clipboard.writeText(text+" "+url);done=true}catch(x){}}
+  vToast(vOpen?(done?"Link copied. Thanks for sharing!":"Copy your link: "+url):(done?"Link ready! The Vault unlocks when a friend opens it.":"Copy your link: "+url));
+  if(!vOpen&&!vPoll){let n=0;vPoll=setInterval(()=>{if(vOpen||++n>40){clearInterval(vPoll);vPoll=0;return}vCheck()},15000)}}
+document.addEventListener("click",e=>{const s=e.target.closest("[data-share]");if(s){e.preventDefault();vShare();return}
+  const c=e.target.closest("[data-copy]");if(c){const i=c.parentNode.querySelector("input");try{navigator.clipboard.writeText(i.value).then(()=>{c.textContent="Copied"})}catch(x){i.select()}}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")vCheck()});
+{const v=new URLSearchParams(location.search).get("v");if(v&&/^[a-z0-9]{8}$/.test(v)){const seen=store.get("av_refd",[]);if(v!==vCode&&!seen.includes(v)){store.set("av_refd",[...seen,v].slice(-50));fetch("/api/ref",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({c:v})}).catch(()=>{})}try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}}
+vBanner();vCheck();
 let POP=[];
 Promise.all([fetch("games.json").then(r=>r.json()),fetch("playgama-games.json").then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([a,b])=>{const d=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])d.push(a[i]);if(b[i])d.push(b[i])}POP=d;const pr=g=>{const i=PIN.indexOf(g.slug);return i<0?1e6:i};GAMES=d.map((g,i)=>[g,i]).sort((a,b)=>pr(a[0])-pr(b[0])||a[1]-b[1]).map(x=>x[0]);const have=new Set(d.map(g=>g.category));CATS=["All",...ORDER.filter(c=>have.has(c)),...[...have].filter(c=>!ORDER.includes(c)).sort()];route()}).catch(()=>{$("#app").innerHTML='<p class="empty">Games failed to load. Refresh the page.</p>'});
 }

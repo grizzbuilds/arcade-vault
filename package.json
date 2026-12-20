@@ -1,0 +1,7 @@
+{
+  "name": "arcade-vault",
+  "private": true,
+  "dependencies": {
+    "@netlify/blobs": "^10.0.0"
+  }
+}
