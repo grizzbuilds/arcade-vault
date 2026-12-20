@@ -5,7 +5,7 @@ const H = { "content-type": "application/json", "cache-control": "no-store" };
 const OK = /^[a-z0-9]{8}$/;
 
 export default async (req) => {
-  const store = getStore("refs");
+  const store = getStore({ name: "refs", consistency: "strong" });
   if (req.method === "POST") {
     let c = "";
     try { c = String((await req.json()).c || ""); } catch (e) {}
