@@ -184,7 +184,7 @@ footer .legal{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-bet
 footer .legal nav{padding:0;font-weight:500;gap:8px 18px}
 </style>
 <footer>
-  <div class="wrap vban" id="vban"><div><b id="vbt">Unlock The Vault</b><p id="vbp">Share your link with a friend. When they open it, 10 secret games unlock for you.</p></div><button type="button" class="cta" data-share><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Share to unlock</span></button></div>
+  <div class="wrap vban" id="vban"><div><b id="vbt">Unlock The Vault</b><p id="vbp">Share your link with a friend. When they open it, 13 secret games unlock for you.</p></div><button type="button" class="cta" data-share><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Share to unlock</span></button></div>
   <div class="wrap top">
     <div><a class="logo" href="#/"><img src="logo.svg" alt="" width="36" height="36"><span class="wm">Arcade<b>Vault</b></span></a><p>Free browser games, no downloads. Games are made by their developers and provided through GameMonetize and Playgama. Game names and art belong to their owners.</p></div>
     <nav aria-label="Site"><a href="#/">Home</a><a href="#/favorites">Favorites</a><a href="#/about">About</a></nav>
@@ -405,7 +405,7 @@ favCount();
 document.getElementById("yr2").textContent=new Date().getFullYear();
 /* pinned games show first in their category rows; everything else keeps the feed's most-played order */
 const PIN=["brainrots-basics-plus","temple-run-2","elastic-man","gta-new-york","gta-crime-simulator"];
-const VAULT=["minecraft-remake","among-us-online-edition","squid-game-challenge-3d","subway-surfers-in-berlin","poppy-playtime-chapter-3","minicraft-imposter-war","pou-online","talking-tom-gold-run-online","baldi-99-nights-from-outside","baldi-s-basics-spoopy-mod"];
+const VAULT=["minecraft-remake","among-us-online-edition","squid-game-challenge-3d","subway-surfers-in-berlin","poppy-playtime-chapter-3","minicraft-imposter-war","pou-online","talking-tom-gold-run-online","baldi-99-nights-from-outside","baldi-s-basics-spoopy-mod","slopegame","rocket-car-football-championship","splash-wash-3d"];
 const LKI='<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
 let vOpen=store.get("av_vault",false),vCode=store.get("av_code","");
 if(!/^[a-z0-9]{8}$/.test(vCode)){const a="abcdefghijkmnpqrstuvwxyz23456789",r=new Uint8Array(8);crypto.getRandomValues(r);vCode=[...r].map(x=>a[x%a.length]).join("");store.set("av_code",vCode)}

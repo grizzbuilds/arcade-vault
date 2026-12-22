@@ -335,6 +335,36 @@
       "thumb": "https://static.playgama.com/p-img/pg/deer-vs-baldi-front/big_preview/417829945e4c4fa8bfbadd83d1926fe7?width=448",
       "description": "Team Baldi takes on the deer in a blocky team shooter. Capture and hold the points to win.",
       "instructions": "WASD to move, mouse to aim and shoot, 1/2/3 to switch weapons."
+    },
+    {
+      "id": "51037",
+      "slug": "slopegame",
+      "title": "SlopeGame",
+      "category": "Arcade",
+      "url": "https://html5.gamemonetize.co/2tscjd5hjy09sm7owo0saawmk6lbo3i3/",
+      "thumb": "https://img.gamemonetize.com/2tscjd5hjy09sm7owo0saawmk6lbo3i3/512x384.jpg",
+      "description": "Get ready to defy gravity in the heart-racing Slope Game! Brace yourself for an exhilarating downhill journey where precision and quick reflexes are vital. Navigate through treacherous slopes, dodge obstacles, and showcase your mastery in this physics-based adventure. Will you conquer the slopes and emerge as the...",
+      "instructions": "Mouse click or tap to play"
+    },
+    {
+      "id": "89132",
+      "slug": "rocket-car-football-championship",
+      "title": "Rocket Car Football Championship",
+      "category": "Sports",
+      "url": "https://html5.gamemonetize.co/igh20c17cjmwac7n1k127u0q815az4vz/",
+      "thumb": "https://img.gamemonetize.com/igh20c17cjmwac7n1k127u0q815az4vz/512x384.jpg",
+      "description": "Rocket-powered cars meet football in the floodlit Breymantech Arena! Boost, jump, flip and fly to smash a giant ball into the opponent's goal in fast 1v1, 2v2 and 3v3 matches against smart AI teams that rotate, defend, save shots and even go for aerials. Fight your way through the Championship: five cups from Bronze...",
+      "instructions": "Drive into the ball and score in the orange goal before time runs out Most goals wins a tie goes to overtime where the next goal wins Keyboard amp Mouse W A S D Arrow keys drive and steer Shift K..."
+    },
+    {
+      "id": "97374",
+      "slug": "splash-wash-3d",
+      "title": "Splash Wash 3D",
+      "category": "Hypercasual",
+      "url": "https://html5.gamemonetize.co/3ktx98469sy6sq6gu59fy4dzttpe3y23/",
+      "thumb": "https://img.gamemonetize.com/3ktx98469sy6sq6gu59fy4dzttpe3y23/512x384.jpg",
+      "description": "Splash Wash 3D is a relaxing car wash simulation game. Hold to blast the mud off cars, pickup trucks, vans and school buses with a pressure washer, then foam, rinse and dry every vehicle until it shines. Each car is a short level with a star rating and coins. Game modes and features: - Wash levels: four satisfying...",
+      "instructions": "Mouse hold the left button on the car to spray Drag the washer or use W A S D to walk around the car Arrow keys turn the car Touch hold and move your finger on the car to spray drag the washer to..."
     }
   ]
 }
