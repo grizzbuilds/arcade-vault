@@ -1,0 +1,452 @@
+{
+ "games": {
+  "zigzag-snow-mountain": [
+   "A snowboard-style run down a narrow mountain trail that keeps switching direction. You're always moving forward, so the only thing you control is when to turn. Each switch has to land before the edge does.",
+   "Turn a little earlier than feels right. Late turns are what send you off the side."
+  ],
+  "piece-of-cake-merge-bake": [
+   "Emily has a cafe to run and an old mansion full of family secrets. You merge matching items on a board to make better ones, use them to fill orders, and spend what you earn opening up more of the house and the story.",
+   "Don't let the board fill up with small stuff. Keep a few empty squares so there's always room for the next merge."
+  ],
+  "hero-rescue-puzzle": [
+   "A pull-the-pin puzzle. The hero, the treasure, the goblins and the hazards are all held apart by pins, and the order you pull them decides who survives. One wrong pin and the lava or the goblin gets there first.",
+   "Before touching anything, work out what falls when each pin goes. If two dangers can hit each other, let them."
+  ],
+  "super-realistic-ragdoll": [
+   "A first-person physics sandbox with four test grounds: a crash yard, a cargo port, a desert quarry and a polar station. You get tools, machines and jointed mannequins to test them on, and the damage earns coins for new gear.",
+   "Try the machines built into each map before spending coins. They're free and they do a lot of the work."
+  ],
+  "love-balls-2d": [
+   "Two balls want to meet and you're holding the pen. Draw a line or a shape, let gravity take over, and see if your drawing rolls them together. Most levels have more than one answer.",
+   "Short and heavy beats long and fancy. A small ramp or a dropped block solves more levels than a big bridge."
+  ],
+  "mine-survival-creative": [
+   "A block-building sandbox with two ways to play. In Survival you gather wood and stone, craft tools, farm, raise animals and get a shelter up. In Creative you skip the danger and just build.",
+   "In Survival, make a basic shelter and some torches your first priority. You can make it pretty tomorrow."
+  ],
+  "happy-glass-fill-the-glass-by-draw-lines": [
+   "The glass is sad because it's empty. You draw a line, the water runs along it, and you need enough of it to land in the glass. The less ink you use, the better you did.",
+   "Draw something the water can slide down, not something it hits. Flat lines make it splash and spill."
+  ],
+  "age-of-heroes": [
+   "A battle through history. You summon warriors and heroes, send them at the enemy tower, defend your own, and move up into the next era with a stronger army each time you win.",
+   "Send troops in groups. One fighter at a time just feeds the other side."
+  ],
+  "quarantine-zone": [
+   "You're the guard at the gate of a safe zone. People line up, you scan them for signs of infection, and you decide who gets in. Let the wrong person through and everyone inside pays for it.",
+   "Check everybody the same way, in the same order. Mistakes happen when you start skipping steps."
+  ],
+  "zombie-bears-night-shooting": [
+   "A lab accident let a virus loose, and now the undead are out hunting at night. You're one of the few survivors, and your job is to aim, shoot and stay alive while they keep coming.",
+   "Shoot the closest one first, every time. The scary one in the back can wait."
+  ],
+  "mahjong-classic": [
+   "Classic mahjong solitaire. You clear the board by matching pairs of tiles with the same symbol, and only free tiles can be picked. The layouts are random but always built so there's a way to win.",
+   "Free up the tallest stacks and the longest rows first. Those are what trap you later."
+  ],
+  "roof-rails-color-stack-3d": [
+   "You run along rooftops carrying a pole and use it to slide across rails over the gaps. Pick up pieces to make the pole longer, and avoid the traps that slice bits off.",
+   "Length matters most right before a gap. If you have to choose, grab pole pieces over coins."
+  ],
+  "hidden-objects-island-secrets": [
+   "A magic crystal went off and scattered an island's secrets. You search each location for the objects on your list and piece together what happened as new places open up.",
+   "Sweep the scene in strips, left to right, instead of jumping around. Edges and dark corners hide the most."
+  ],
+  "obby-throw-food-for-pets": [
+   "Throw food as far as you can and see which pet comes running to eat it. Train your strength, throw farther, and work through seven worlds, starting at a farm.",
+   "Tap when the needle is in the green. A perfect throw beats a strong bad one."
+  ],
+  "cube-playground-ragdoll-sandbox-3d": [
+   "A blocky physics playground with no set goal. Build from dozens of block types, drop in ragdoll characters, wire up levers and timers, and then blow the whole thing up.",
+   "Start with one small contraption that works, then add to it. Big builds are hard to fix after they break."
+  ],
+  "jumper-jam": [
+   "A bounce-upward arcade game. Your character jumps from platform to platform, you steer, and the run ends when you miss. Coins and a high score keep you coming back.",
+   "Look at the next platform, not at your character. You already know where they are."
+  ],
+  "rooftop-run": [
+   "A parkour runner across city rooftops. Jump the gaps, roll under what's low, smash through what you can and use boosts to stay ahead of whoever's chasing you.",
+   "Save the boost for a clear stretch. Using it into an obstacle just gets you there faster."
+  ],
+  "1-black-slime-evolution": [
+   "A living black slime has latched onto a space cadet and takes over a bit more each level. You fight waves of aliens and robots over five planets and 40 stages, picking an upgrade card along the way.",
+   "Pick upgrades that work together. Three cards that help the same attack beat three random ones."
+  ],
+  "bike-race-rush": [
+   "Trick biking down steep slopes. You collect coins, finish quests and unlock new riders and bikes while pulling flips and stunts on the way down.",
+   "Finish the flip before you're near the ground. Half a rotation too many is a crash."
+  ],
+  "hidden-object-clues-and-mysteries": [
+   "A hidden object adventure built around riddles and unsolved cases. You pan and zoom through each location, find what's on the list, and use it to move the mystery along.",
+   "Zoom in on cluttered shelves and tables first. That's where the small items are usually tucked away."
+  ],
+  "rabbit-punch-rabbit": [
+   "A quick reaction game for one or two people on the same screen. When the hare shows up, you tap. First one to react gets it, and there's no hiding behind a slow internet connection.",
+   "Keep your finger still and close. People lose by moving too much, not by being slow."
+  ],
+  "mahjong-lines": [
+   "Mahjong with a connect-the-pairs twist. Two matching tiles can only be cleared if you can link them with a path that doesn't bend too many times, so the order you clear things matters.",
+   "Clear tiles around the edge early. The open space gives you more ways to connect the rest."
+  ],
+  "push-the-crazy-crowd-stickman-clash-3d": [
+   "A shoving match on the way to a finish line. You swipe to push stickmen off the platform and keep your footing until you're the last one through.",
+   "Fight near the middle. If you're by the edge, one bad shove and you're the one falling."
+  ],
+  "tb-world": [
+   "A creative dress-up and decorating game. You put together characters, pick their outfits and set up cozy rooms however you like. There's no score and no way to lose.",
+   "Pick two or three colors for a room and stick to them. It pulls everything together fast."
+  ],
+  "fragen": [
+   "A fast multiplayer shooter with 20 weapons and eight game modes. Jump into a match, find a gun that suits you, and play the objective or just chase kills.",
+   "Stick with one weapon for a few matches. Knowing how it kicks matters more than having the best one."
+  ],
+  "obby-skateboard-of-hell": [
+   "Parkour on a skateboard, over lava. You jump the gaps, the air tricks happen on their own, and you unlock skins as you race through the course.",
+   "Line up your board before the jump. Steering in the air is where most runs end."
+  ],
+  "hedgies": [
+   "A hardworking hedgehog takes on an abandoned plot of land. You grow crops, craft goods, fill orders and slowly turn the mess into a real farm.",
+   "Plant before you log off or switch tasks. Empty dirt is wasted time."
+  ],
+  "aod-art-of-defense": [
+   "Tower defense in a wrecked, post-apocalyptic world. As commander you place towers along the enemy's route, upgrade them between waves, and stop anything from reaching your base.",
+   "Build where the road bends. A tower there gets to shoot at the same enemy twice."
+  ],
+  "12-minibattles": [
+   "A pile of tiny two-player games on one keyboard. Each round picks one at random, like soccer or a sniper duel, and each player only uses a single button: A for player one, L for player two.",
+   "Mashing usually backfires. Most of these reward one well-timed press."
+  ],
+  "sprunki-world-online-rp-play-with-friends": [
+   "An open online world to wander with other players. You explore the map, look for hidden Sprunki, and hang out or role-play with whoever's around.",
+   "Check behind buildings and at the edges of the map. Hidden characters are rarely on the main path."
+  ],
+  "steal-an-egg": [
+   "Sneak in, grab an egg, get past the guards and hatch it to see what you got. The rarer the beast, the better your collection does while you're away.",
+   "Watch how a guard moves for a few seconds first. They repeat, so you can plan around it."
+  ],
+  "tap-tap-reloaded": [
+   "A rhythm game where notes fall down the lanes and you tap them on the beat. The slower songs teach you the timing and the hard ones test whether you learned it.",
+   "Listen, don't just look. If you tap to the music, your timing gets better on its own."
+  ],
+  "rivals-fps-online-shooter": [
+   "A free online arena shooter. You can join someone else's match or make your own map, then fight it out with the usual WASD and mouse controls.",
+   "Stop moving for a split second before you shoot. It helps your aim more than any new gun."
+  ],
+  "drunken-boxing": [
+   "Two wobbly boxers who can barely stand, trying to knock each other out. You can play against a friend on one keyboard. Every punch burns energy, and an empty bar leaves you wide open.",
+   "Throw two punches, then back off. The player who runs out of energy first usually loses."
+  ],
+  "hidden-object-street-of-secrets": [
+   "You're the lead detective on a strange case. Search each scene for the items on your list, use your assistant's hints when you're stuck, and follow the clues to the next place.",
+   "Save your hints for the last one or two items. The first few are easier than they look."
+  ],
+  "mahjong-puzzle-tile-match": [
+   "A calm tile-matching puzzle. You clear matching tiles that sit next to each other in a row or column, including pairs with only empty space between them.",
+   "Before each match, check what it opens up. Making new gaps is how you get to the stuck tiles."
+  ],
+  "save-the-girl-epic": [
+   "Short rescue puzzles where every level has a new kind of danger. You get a couple of choices for how to handle it, and the wrong one usually ends badly and quickly.",
+   "Look at the whole scene before picking. The answer is often about what's in the background."
+  ],
+  "deadly-descent": [
+   "Drive a car down a mountain road full of things that want to wreck it. Gravity gives you all the speed you need, so the real job is keeping control.",
+   "Brake before the corner, not in it. Turning and braking together is how you slide off."
+  ],
+  "hunter-assassin": [
+   "A stealth game seen from above. You move through the shadows, stay out of the flashlights, and take targets down one at a time from behind.",
+   "Wait for a guard to turn away. If you have to run through the light, you picked the wrong moment."
+  ],
+  "pull-him-out-online": [
+   "A treasure hunter is stuck and pins are holding everything in place. Pull them in the right order and he walks out with the gold. Pull them in the wrong order and he doesn't.",
+   "Deal with the danger first and the treasure last. The gold isn't going anywhere."
+  ],
+  "favorite-puzzles": [
+   "Jigsaw puzzles in your browser, with a big gallery of pictures to pick from. Drag pieces with the mouse, zoom in with the wheel, and take as long as you want.",
+   "Do the border first, then sort what's left by color. It works on a screen just like it does on a table."
+  ],
+  "chess-online-multiplayer": [
+   "Regular chess with the standard rules, played online. There's no sign-up, so you can be in a game quickly whether you're learning or already decent.",
+   "Before every move, ask what your opponent's last move was trying to do. That one habit stops most blunders."
+  ],
+  "hero-rescue": [
+   "Another take on pull-the-pin puzzles. You save the hero and the girl, collect the loot and keep the enemies away, all by choosing which pin comes out first.",
+   "If you're stuck, start from the end. Decide what has to happen last and work backward."
+  ],
+  "age-of-tanks-warriors-td-war": [
+   "Lead a tank army through the ages, starting with Stone Age machines. The fighting is one-click simple, so what matters is what you build and when you upgrade.",
+   "Don't rush to the next age the second you can. A few extra units now can win the fight outright."
+  ],
+  "russian-taz-driving-2": [
+   "Open city driving in old Russian cars. Cruise, drift around the wide streets and swap between cars, with no rush to be anywhere.",
+   "Tap the brake with Space as you turn to start a drift. Holding it just stops you."
+  ],
+  "bayday-io": [
+   "An open-world action game set in Tel Aviv. You take missions, drive whatever you can get into, and fight on foot when things go wrong.",
+   "Know where your next car is before you start trouble. Running is a bad backup plan."
+  ],
+  "superbike-hero": [
+   "Superbike racing across Europe and the Middle East. You weave through the pack, lean hard into corners, and spend the coins you collect making your bike faster for the next race.",
+   "Use your boost on the straights. Boosting into a corner just means a wider, slower turn."
+  ],
+  "animal-hospital-3d": [
+   "A blocky physics sandbox full of strange animals. Pick a world, open the item menu, and drop in rabbits, cats, doctors, cars or whatever else looks funny together. Nobody's keeping score.",
+   "Start in a small area. Things get chaotic fast, and it's more fun when you can see all of it."
+  ],
+  "elastic-man": [
+   "There's a face, it's made of rubber, and you can pull on it. That's the game. Grab a nose or a cheek, stretch it as far as it goes, and let it snap back.",
+   "Pull slowly and let go suddenly for the best wobble."
+  ],
+  "nuts-puzzle-sort-by-color": [
+   "Colored nuts are mixed up on a set of screws, and you move them one at a time until every screw holds a single color. Early levels are easy. Later ones make you plan several moves out.",
+   "Try to empty one screw completely as soon as you can. That spare spot is what makes everything else possible."
+  ],
+  "bubble-shooter-tap-pop": [
+   "Classic bubble shooting. Aim, fire, and pop groups of the same color before the pile gets too low. Bonuses and upgrades show up as you clear levels.",
+   "Bounce shots off the walls to reach the top. Cut the bubbles up there and everything hanging below falls too."
+  ],
+  "steal-an-egg-3d": [
+   "Sneak past guardians, grab eggs and run them back to your base. There are 141 pets to hatch, and training your speed opens up new areas with better eggs.",
+   "Plan your way out before you pick up the egg. Getting in is the easy half."
+  ],
+  "stick-duel-medieval-wars": [
+   "Stickmen with medieval weapons and very loose physics. Play alone or put a friend on the other half of the keyboard: A and D for the left player, arrow keys for the right.",
+   "Let the other player swing first. A miss leaves them open for a second, and that's your turn."
+  ],
+  "night-shift": [
+   "You work the door, and not everyone who shows up is what they claim to be. Check passports, compare the details, and spot what doesn't line up. Letting in the wrong visitor is how a shift ends badly.",
+   "Compare the photo, the name and the dates every time. The lie is usually in the detail you skipped."
+  ],
+  "bikeburg": [
+   "An open world built for stunts. You get a city, a highway and off-road hills to ride, with 18 bikes that go from a BMX up to a 1300cc superbike.",
+   "Learn wheelies on a small bike first. The big ones flip over before you know it."
+  ],
+  "noob-vs-zombie": [
+   "Betrayed and dumped in a maze, Noob has to find his way out through zombies in several different biomes. You shoot what you can and use TNT for the rest.",
+   "Save TNT for groups. One zombie isn't worth it."
+  ],
+  "noob-vs-zombie-2": [
+   "The follow-up to Noob vs Zombie, with new mazes, more enemies and a super bomb for when things get out of hand.",
+   "Clear a safe spot to back up to before you push into a new room."
+  ],
+  "hidden-objects-island": [
+   "Beaches, Japanese gardens, flying houses and fishing villages, all packed with things to find. Each scene gives you a list, and you search until it's empty.",
+   "Look for shapes instead of colors. Objects are often tinted to match what's behind them."
+  ],
+  "bottle-avenger-royale": [
+   "You're a bottle with a gun, and there's a horde coming. Buy weapons, merge matching ones into something stronger, and keep firing so nothing reaches you.",
+   "Merge before the wave starts. Doing it mid-fight costs you shots."
+  ],
+  "doodles-alive": [
+   "A simple animation tool made to look like a notebook. Put a stick figure on the page, bend it into a pose, add another page, and press Play to watch it move.",
+   "Move things a little on each page. Small changes look smooth, and big ones look like teleporting."
+  ],
+  "gym-simulator-online-escape": [
+   "You wake up locked inside a fortress, and the only way out is getting stronger. Train to build muscle, then use it to break through what's in your way.",
+   "Train past what the next door asks for. The one after it is always worse."
+  ],
+  "red-ball-forever-2": [
+   "A rolling platformer. You're a red ball, monsters have taken over the kingdom, and you roll and jump through each level collecting things and squashing enemies.",
+   "Most enemies lose if you land on top of them and win if you roll into them."
+  ],
+  "mr-racer-car-racing": [
+   "Highway racing through heavy traffic. There are 100 challenge levels, a chase mode, a career, and 15 cars you can upgrade and paint.",
+   "Watch two cars ahead, not the one in front of you. Gaps close quicker than you'd think."
+  ],
+  "home-design-decorate-house": [
+   "Match-three puzzles that pay for a renovation. Beat a level, earn brushes, and use them to fix up and decorate the house one piece at a time.",
+   "Make matches near the bottom. The pieces that fall can set off more for free."
+  ],
+  "golf-battle": [
+   "Mini golf as a head-to-head match. You aim, set your power, and try to sink it in fewer shots than the other player.",
+   "Use the walls. A soft bank shot is often safer than threading the middle."
+  ],
+  "good-sort-master-triple-match": [
+   "A messy set of shelves and a simple rule: put three of the same item together and they disappear. Clear everything to finish the level.",
+   "Go for items you can see all three of. Digging for the third one is what fills up your space."
+  ],
+  "dune-surfer-3d": [
+   "You switch between being a ball and a stickman as you roll, draw and slide your way over sand dunes. It's silly, quick and mostly about momentum.",
+   "Go down the slopes as a ball and don't fight the speed. You'll need it for the next hill."
+  ],
+  "italian-brainrot-hunting-3d": [
+   "A shooting gallery full of meme animals. You clear levels across different worlds, collect rewards, and put them into better weapons.",
+   "Take the still targets first while it's calm. Once they all start moving you'll want fewer of them."
+  ],
+  "your-obby-parkour": [
+   "A run-and-jump obstacle course with lava, ice and water traps between you and the finish. You use Space to jump and Shift for the harder stretches.",
+   "On ice, jump earlier than normal. You keep sliding after you let go."
+  ],
+  "mini-switcher": [
+   "One button flips gravity. That's the only move you've got to guide a small blob through 30 levels of spikes, enemies and gaps.",
+   "Flip while there's still floor under you. Waiting for the edge leaves no room for a mistake."
+  ],
+  "vega-mix-2-adventure": [
+   "A match-three adventure on a mysterious island. Two friends are trying to rescue a husband from an ancient idol, and each level you beat takes them further in.",
+   "Set up matches of four or more when you can. The special pieces do the hard work."
+  ],
+  "my-castle-merge-story": [
+   "Restore an old medieval castle by merging items. Two of the same make something better, and what you make goes into rebuilding rooms and moving the story on.",
+   "Check what's being asked for before you merge. It's easy to turn a needed item into one you don't."
+  ],
+  "vector-parkour-run": [
+   "A parkour runner drawn in silhouette. You're escaping the Corporation, and the way out is 33 levels of jumps, slides and vaults with someone on your heels.",
+   "Keep a rhythm. A clean slow run beats a fast one with a stumble in it."
+  ],
+  "warfare-area": [
+   "Your base got taken and you're the last soldier left inside. Grab a rifle, clear out the enemies, and win it back alone.",
+   "Stay near cover and let them come around the corner to you."
+  ],
+  "avocado-yard-ragdoll-sandbox": [
+   "A physics playground where the ragdolls are avocados and other fruit. Throw them, stack them, tie them together, or take on challenges for stars.",
+   "Combine tools. Tying something to something else is where it gets good."
+  ],
+  "golf-king-3d": [
+   "Real-time one-on-one golf on proper-looking courses. You pick your line, time your swing, and try to finish the hole ahead of your opponent.",
+   "Aim for the safe side of the green, not the flag. One bad bounce costs more than a longer putt."
+  ],
+  "never-leave-the-road": [
+   "A first-person horror game with one rule: stay on the asphalt and don't stop. It's night, there's fog, you're in an old car, and something is behind you.",
+   "Steer in small nudges. Panicking and yanking the wheel is how you end up in the grass."
+  ],
+  "bus-parking-out": [
+   "A packed lot, buses in eight colors, and one that needs to get out. You slide the others around to clear a path, which is harder than it sounds with buses that long.",
+   "Find the bus that's actually blocking the exit, then work out what's blocking that one."
+  ],
+  "backgammon": [
+   "The board game that's been around for thousands of years. Roll the dice, move your pieces around the board, and be the first to get them all off. Luck helps, but good choices win more often.",
+   "Don't leave a piece sitting alone where it can be hit. Pairs are safe."
+  ],
+  "obby-1-speed-keyboard-escape": [
+   "Run and jump through a world made of candy. Every step makes you a little faster, which helps right up until you have to land on something small.",
+   "Once you're quick, ease off before narrow platforms. Speed makes overshooting easy."
+  ],
+  "bandits-bane": [
+   "The city bank's been robbed and there are hostages inside. Over five levels you aim carefully, take out the bandits, and avoid hitting the people you're there to save.",
+   "Take half a second to check who you're aiming at. A hostage costs more than a slow shot."
+  ],
+  "color-sort-puzzle-milk-tea-sorting": [
+   "Pour colored drinks between bottles until each one holds a single color. You can only pour onto a matching color or into an empty bottle, so every pour counts.",
+   "Keep one bottle empty for as long as you can. Once it's gone, your options go with it."
+  ],
+  "extreme-car-driving-simulator": [
+   "A sports car, an open city and nobody telling you what to do. Drive fast, drift, hit ramps, and see how the car handles when you push it.",
+   "Find a big empty lot and practice drifting there. The streets are less forgiving."
+  ],
+  "jewel-coloring-crystal-sorting": [
+   "Sort sparkling gems by color and drop them into place, and a picture slowly comes together. It's part sorting puzzle, part coloring book.",
+   "Finish one color before starting the next. It keeps the board easy to read."
+  ],
+  "ultimate-flying-car": [
+   "A car that drives and flies. Cruise the city streets, take off over them, and bring a second player along on the same keyboard if you want company.",
+   "Get up to speed on a long straight before taking off. It makes the first few seconds much easier to control."
+  ],
+  "find-the-frog-hidden-objects": [
+   "Frogs are hidden in detailed black-and-white drawings of farms, swamps, cities and pirate islands. Tap every one you spot until you've got them all.",
+   "Look where lines get busy, like leaves and piles of stuff. An empty patch of page is rarely hiding anything."
+  ],
+  "sky-wars-battle-of-the-islands": [
+   "You and seven bots each start on a floating island with three chests. Grab swords, armor and blocks, build bridges to the others, and be the last one standing.",
+   "Open all three chests before you bridge. Showing up to a fight with no armor is a short trip."
+  ],
+  "tiles-hop-edm-rush": [
+   "A ball bounces from tile to tile in time with the music and you slide it left and right to land. You can even play it to your own songs.",
+   "Feel for the beat instead of chasing the ball. The tiles line up with the song."
+  ],
+  "arrows-dream-home-design": [
+   "Clear arrows off a board to help Anna's family get a home again. Every arrow slides out the way it points, so if something's in front of it, that has to go first.",
+   "Start at the edges. Arrows pointing off the board with nothing in the way are free moves."
+  ],
+  "maritime-sniper": [
+   "You're guarding ships with a rifle, and enemies keep trying to get close. Pick your targets, make each shot count, and move on to better guns.",
+   "Go for whoever's nearest the ship. Far-off targets give you time."
+  ],
+  "backrooms-escape-1": [
+   "Endless yellow rooms, buzzing lights, and something else in there with you. You search the maze for a way out and try not to get caught.",
+   "Always follow the same wall. It's slow, but you won't walk in circles."
+  ],
+  "arrow-exit-puzzle": [
+   "A clean, quiet logic puzzle. Each arrow moves the way it points and gets stuck if something's in the way, so the whole thing comes down to finding the right order.",
+   "If you're stuck, pick one blocked arrow and trace back to what has to move first."
+  ],
+  "solitaire-crime-stories": [
+   "Solitaire with a mystery on top. You play card levels as journalist Lana, and each one you clear gets you closer to the truth about a crime.",
+   "Uncover face-down cards before anything else. They're what's really holding you up."
+  ],
+  "obby-eggs-grab-escape": [
+   "Snatch an egg from under a giant guardian and get home before night. There are ten biomes to raid, and the animals you hatch are yours to collect.",
+   "Head back early. An average egg you keep beats a rare one you lose."
+  ],
+  "warfare-1942": [
+   "World War II combat with tanks, infantry and dogs that fight on your side. It's a shooter where charging in alone usually ends quickly.",
+   "Move from cover to cover, and don't try to fight a tank with a rifle."
+  ],
+  "car-eats-car-dungeon-adventure": [
+   "Your friends are locked up, and you're driving a car with teeth to get them back. Outrun rivals, drop bombs, hit turbo, and build your own monster in the incubator.",
+   "Keep a bit of turbo in reserve for when something big gets behind you."
+  ],
+  "correct-math": [
+   "Quick adding and subtracting with three answers to pick from. It starts easy, and the clock is what makes you slip.",
+   "Check the last digit first. It often rules out two of the answers right away."
+  ],
+  "master-chess": [
+   "Classic chess against the computer or a real person online. The rules are the ones you know, and the board stays out of your way.",
+   "Get your knights and bishops out early, then castle. A safe king makes everything else easier."
+  ],
+  "zumba-mania": [
+   "A line of colored marbles is rolling toward the end of the track. You shoot marbles into it, match three or more, and clear them all before they get there.",
+   "Look for spots where removing one group pulls two matching colors together. That's a free chain."
+  ],
+  "dummy-archers": [
+   "Archery with crash-test dummies. You pull back, let go, and watch your arrows stick in the wobbly robots across the lab.",
+   "Your first shot is for range. Remember where it landed and adjust from there."
+  ],
+  "yarn-fever-unravel-puzzle": [
+   "Knitted objects need unraveling. You pull the colored threads in the right order and sort them out, with a few boosters around for when the board gets tangled.",
+   "Pick colors that are on top in more than one place. You'll clear them sooner."
+  ],
+  "slither-classic": [
+   "Start as a small snake, eat dots, get longer, and don't run your head into anybody. If someone hits you instead, everything they ate is yours.",
+   "Stay out of the middle while you're small. There's plenty of food at the edges and fewer people."
+  ],
+  "cyber-truck-drive-simulator": [
+   "A big, angular electric truck and a city to drive it in. Physics are on the realistic side, and you can switch between several camera views.",
+   "It's heavy, so brake sooner than you would in a sports car."
+  ],
+  "kiki-world-kawaii-doll-decor": [
+   "Turn messy rooms into nice ones. You clear out the junk, clean up, and arrange cute furniture until the place looks like somebody wants to live there.",
+   "Place the biggest piece first and build around it."
+  ],
+  "tumble-tower-survival": [
+   "You're standing on a giant tower of wooden blocks, and every round brings a new disaster. Stay on. Anyone who hits the water is out.",
+   "Stay near the center and keep moving. Edges are the first thing to go."
+  ],
+  "dream-home-merge-story": [
+   "Merge matching items, finish orders, and use the rewards to fix up a house room by room. It's a slow, cozy one for when you want to relax.",
+   "Hold off on selling small items. An order for them usually turns up."
+  ],
+  "arrow-puzzle": [
+   "A grid full of arrows, and each can only leave in the direction it points. Take them out in the right order and the board clears.",
+   "Scan for arrows with a clear path first, then see what each one frees up."
+  ],
+  "kick-lucky-blocks-online": [
+   "Kick a lucky block as far as you can, chase it down, and see what's inside. Better kicks mean longer distances and better rewards.",
+   "Upgrade your kick before anything else. Everything here depends on distance."
+  ]
+ },
+ "cats": {
+  "3D": "Games with depth to them: driving, climbing, exploring and building in full 3D. Some of these are bigger than a normal browser game, so give them a few extra seconds to load.",
+  "Action": "Fast games where your reactions matter. Expect running, jumping, fighting and a lot of near misses. Most of them take under a minute to figure out.",
+  "Adventure": "Games with somewhere to go. Some tell a story, some hide clues for you to find, and some just hand you a world and let you look around.",
+  "Arcade": "The quick stuff: simple controls, short rounds and a score to beat. Good when you only have five minutes, and dangerous when you have an hour.",
+  "Clicker": "You click, the number goes up, and then you buy something that makes it go up faster. Strangely hard to stop. Many keep earning while you're doing something else.",
+  "Dress Up": "Outfits, makeup, rooms and characters to put together your way. There's no timer in most of these and no wrong answer.",
+  "Fighting": "One on one, or one against everybody. Plenty of these let two people share a keyboard, which is the best way to settle an argument.",
+  "Hypercasual": "One idea, one control, no tutorial. You'll understand these in seconds. Getting good takes longer.",
+  "IO": "Drop into an arena with other players, start small, and grow by outlasting them. Rounds are short, so losing doesn't sting for long.",
+  "Multiplayer": "Games to play with other people, either online or sitting next to you. If you've got a friend around, start here.",
+  "Puzzle": "Pull the pin, match the tiles, draw the line, find the object. These games let you think, and most of them never rush you.",
+  "Racing": "Cars, bikes, buses and a few things that shouldn't be raced at all. Some are about lap times, and some are about staying on the road.",
+  "Shooting": "Everything from calm target practice to online arenas. Check the controls first: most use WASD to move and the mouse to aim.",
+  "Sports": "Soccer, basketball, pool and more, mostly in short matches. You don't need to know the rules of the real thing to enjoy them."
+ }
+}
