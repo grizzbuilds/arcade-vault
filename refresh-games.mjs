@@ -57,13 +57,13 @@ let gm = (all.length >= current.length || all.length >= 300) ? all : current;
 if (gm === current) console.log(`Feed gave ${all.length} games, keeping the existing ${current.length}`);
 for (const e of flags.extra || []) if (e && e.url && !gm.some(g => g.url === e.url)) gm.push(e);
 
-// Quality pass over both lists: drop junk (hint/cheat/guide/jigsaw apps, broken games) and cap
+// Quality pass over both lists: drop junk (hint/cheat/guide/jigsaw apps, little-kid games, broken games) and cap
 // clone-heavy series so the best-ranked ones stay. Lists are in popularity order, so the cap keeps the top ones.
 let pg = [];
 try { pg = JSON.parse(readFileSync("playgama-games.json", "utf8")); } catch (e) {}
-const JUNK = /\b(hints?|cheats?|guide|walkthrough|tips|tricks|jigsaw)\b/i;
+const JUNK = /\b(hints?|cheats?|guide|walkthrough|tips|tricks|jigsaw|kindergarten|for kids|dentist|pregnan\w*|baby (?:taylor|hazel|panda))\b/i;
 const CAPS = { obby: 25, brainrot: 12, squid: 6, stickman: 15, solitaire: 6, mahjong: 6, "among us": 4, "2048": 3, poppy: 5, sprunki: 5, "hidden object": 5, granny: 4, huggy: 4, minecraft: 4 };
-const PG_MAX = 1100;
+const PG_MAX = 1150;
 const used = {}, keepSlugs = new Set((flags.extra || []).map(e => e.slug));
 const ok = g => {
   if (BROKEN.has(g.url) || BROKEN.has(g.slug)) return false;
