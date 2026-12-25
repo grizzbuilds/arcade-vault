@@ -41,11 +41,11 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding:22px 0 40px;colo
 const shell = ({ title, desc, path, body, ld, image }) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="google-adsense-account" content="ca-pub-1936106735207330">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${SITE}${path}"><link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#09090d">
+<link rel="canonical" href="${SITE}${path}"><link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#09090d">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ArcadeVault"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${image || SITE + "/og-image.png"}"><meta name="twitter:card" content="summary_large_image">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}
 <style>${css}</style></head><body>
-<header><div class="w"><a class="logo" href="/"><img src="/logo.svg" alt="" width="34" height="34">Arcade<b>Vault</b></a><nav><a href="/">Home</a><a href="/games/">All games</a><a href="/#/favorites">Favorites</a></nav></div></header>
+<header><div class="w"><a class="logo" href="/"><img src="/logo.png" alt="" width="34" height="34">Arcade<b>Vault</b></a><nav><a href="/">Home</a><a href="/games/">All games</a><a href="/#/favorites">Favorites</a></nav></div></header>
 <main class="w">${body}</main>
 <footer><div class="w"><a href="/about/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><span>&copy; ${new Date().getFullYear()} ArcadeVault. Games are made by their developers; names and art belong to their owners.</span></div></footer>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "779896f7bc604b378f79d8fbd516db56"}'></script>
